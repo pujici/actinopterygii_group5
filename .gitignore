@@ -1,0 +1,8 @@
+# Big data: stays on tule, NEVER on GitHub
+input_data/
+*.fna
+*.faa
+*.fa
+*.fasta
+*.zip
+*.gz
