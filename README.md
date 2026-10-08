@@ -19,3 +19,4 @@ Write the description of the repository
 | --- | --- | --- | --- |
 | Noah Christe | noahchriste | 3. Alignments | FISHIES!!!!  because go FISHIES!!!!!|
 | Casey R | cassraul | Single-copy orthologs | Stickleback, cute | 
+| Sophie | sgoubert | Enrichment analysis | pufferfish because they are cute and round |
