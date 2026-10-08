@@ -18,3 +18,4 @@ Write the description of the repository
 | Name | GitHub username | Pipeline step | My favorite species of our class, and why |
 | --- | --- | --- | --- |
 | Noah Christe | noahchriste | 3. Alignments | FISHIES!!!!  because go FISHIES!!!!!|
+| Casey R | cassraul | Single-copy orthologs | Stickleback, cute | 
