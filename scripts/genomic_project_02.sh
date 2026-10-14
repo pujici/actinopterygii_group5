@@ -5,7 +5,7 @@
 #Author: Fish Group  
 
 #V1 October 12, 2026
-sgh
+
 #Description: 
 # This is the steps for collecting fish genomic data 
 
