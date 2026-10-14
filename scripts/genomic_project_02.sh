@@ -46,15 +46,23 @@ printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia gutta
 while read -r "SPECIES" 
 do
     ##Download and unzip the genomic data for each species
-    datasets download genome taxon "${SPECIES[@]}" --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/"${SPECIES}.zip"
-    unzip ${INPUTDIR}/"${SPECIES}.zip" -d ${INPUTDIR}/"${SPECIES}"
+    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/"${SPECIES}".zip
+    unzip ${INPUTDIR}/"${SPECIES}".zip -d ${INPUTDIR}/"${SPECIES}"
 
-    ##Rename cds.fna and protein.faa files to include species name
-    mv ${INPUTDIR}/"${SPECIES}"/cds.fna ${INPUTDIR}/"${SPECIES}"/"${SPECIES}_cds.fna"
-    mv ${INPUTDIR}/"${SPECIES}"/protein.faa ${INPUTDIR}/"${SPECIES}"/"${SPECIES}_protein.faa"
+    for NAME in ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data
+    do
+        mv ${NAME}/cds_from_genomic.fna ${INPUTDIR}/"${SPECIES}"_cds.fna
+    done
+    
+
+    for NAME in ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data
+    do
+        mv ${NAME}/protein.faa ${INPUTDIR}/"${SPECIES}"_protein.faa
+    done
 
 done 
-> ${INPUTDIR}/species.txt
+> ${INPUTDIR}
+
 
 ##Convert the assembly_data_report.jsonl files to a single tsv file for analysis
 cat ${INPUTDIR}/*/ncbi_dataset/data/assembly_data_report.jsonl > ${OUTPUTDIR}/assembly_data_report.jsonl
