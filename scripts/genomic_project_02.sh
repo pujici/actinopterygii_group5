@@ -61,7 +61,7 @@ do
     done
 
 done 
-> ${INPUTDIR}
+> ${INPUTDIR}/species.txt
 
 
 ##Convert the assembly_data_report.jsonl files to a single tsv file for analysis
