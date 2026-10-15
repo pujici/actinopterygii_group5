@@ -43,18 +43,17 @@ printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia gutta
 #done >> ${INPUTDIR}/species.txt
 
 ##Download genomic data for each species in species.txt using datasets command cd bte
-while read -r "SPECIES" 
-do
+while read -r SPECIES; do
     ##Download and unzip the genomic data for each species
     datasets download genome taxon ${SPECIES} --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/${SPECIES}.zip
     unzip ${INPUTDIR}/${SPECIES}.zip -d ${INPUTDIR}/${SPECIES}
 
     
-    mv ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data/GCF*/cds_from_genomic.fna ${INPUTDIR}/${SPECIES}_cds.fna
+    mv ${INPUTDIR}/${SPECIES}/ncbi-dataset/data/GCF*/cds_from_genomic.fna ${INPUTDIR}/${SPECIES}_cds.fna
 
-    mv ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data/GCF*/protein.faa ${INPUTDIR}/${SPECIES}_protein.faa
+    mv ${INPUTDIR}/${SPECIES}/ncbi-dataset/data/GCF*/protein.faa ${INPUTDIR}/${SPECIES}_protein.faa
 
-done > ${INPUTDIR}/species.txt
+done < ${INPUTDIR}/species.txt
 
 
 ##Convert the assembly_data_report.jsonl files to a single tsv file for analysis
