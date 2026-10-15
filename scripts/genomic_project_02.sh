@@ -46,22 +46,15 @@ printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia gutta
 while read -r "SPECIES" 
 do
     ##Download and unzip the genomic data for each species
-    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/"${SPECIES}".zip
-    unzip ${INPUTDIR}/"${SPECIES}".zip -d ${INPUTDIR}/"${SPECIES}"
+    datasets download genome taxon ${SPECIES} --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/${SPECIES}.zip
+    unzip ${INPUTDIR}/${SPECIES}.zip -d ${INPUTDIR}/${SPECIES}
 
-    for NAME in ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data
-    do
-        mv ${NAME}/cds_from_genomic.fna ${INPUTDIR}/"${SPECIES}"_cds.fna
-    done
     
+    mv ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data/GCF*/cds_from_genomic.fna ${INPUTDIR}/${SPECIES}_cds.fna
 
-    for NAME in ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data
-    do
-        mv ${NAME}/protein.faa ${INPUTDIR}/"${SPECIES}"_protein.faa
-    done
+    mv ${INPUTDIR}/"${SPECIES}"/ncbi-dataset/data/GCF*/protein.faa ${INPUTDIR}/${SPECIES}_protein.faa
 
-done 
-> ${INPUTDIR}/species.txt
+done > ${INPUTDIR}/species.txt
 
 
 ##Convert the assembly_data_report.jsonl files to a single tsv file for analysis
@@ -72,12 +65,12 @@ dataformat tsv genome --inputfile ${INPUTDIR}/assembly_data_report.jsonl -- fiel
 ##Get stats for each protein and cds file for each species and save to a summary file
 ##Check all _cds.fna files 
 for f in ${INPUTDIR}/*_cds.fna; do 
-    seqkit stats "$f" 
+    seqkit stats $f 
     done > ${OUTPUTDIR}/cds_statistics.txt
 
 ##Check all _protein.faa files
 for f in ${INPUTDIR}/*_protein.faa; do
-    seqkit stats "$f" 
+    seqkit stats $f 
     done > ${OUTPUTDIR}/protein_statistics.txt  
 
 
