@@ -2,15 +2,16 @@
 
 ## Authors: Sophie Goubert, Ashleen Akkal, Ivona Pujic, Noah Christe, Cassandra Raul
 
-## Date/Version: Oct 14, 2026 Ver. 1
+## Date: Oct 14, 2026
+### Version control through GitHub
 
 ### How to Run:
-### To run this script, save it as genomics_project.sh and execute it in your terminal. You will need to have internet access to download the necessary files.
-
-### Purpose:
+### To run this script, save it as genomics_project_02.sh and execute it in your terminal using Bash. You will need to have internet access to download the necessary files.
 ### This script should be run in the bash shell. It demonstrates the use of loops to automate tasks.
 
-### Project Deliverables
+### Purpose: To organize and download neceassry NCBI files for a genome analysis of three model fish.
+
+### Project Week 2 Deliverables
 ``` 
 - Markdown report per activity
 - Script in .sh extension, at least one per activity
@@ -47,7 +48,7 @@ printf "Danio rerio\nOryzias latipes\nTakifugu rubripes\n" > ${INPUTDIR}/species
 ```
 
 
-### Download CDS and Proteins
+### Step 2: Download CDS and Proteins
 ```
 - Use database tool to download the genome taxon for all species on species.txt.
 
@@ -68,7 +69,7 @@ while read -r "SPECIES NAME" in $(${INPUTDIR}/species.txt); do
 ## Download and unzip the genomic data for each species
 ```
 
-### Genome Con-Catination
+### Step 3: Genome Concatination
 
 ```
 - Acquire accession number from each species using metadata from NCBI.
@@ -97,7 +98,7 @@ dataformat tsv genome --inputfile ${INPUTDIR}/assembly_data_report.jsonl -- fiel
 | | *Oryzias latipes* | Medaka | x |
 | | *Takifugu rubripes* | Pufferfish | x |
 
-### Protein and CDS File Statistics
+### Step 4: Protein and CDS File Statistics
 
 ```
 Syntax:
