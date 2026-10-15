@@ -80,9 +80,9 @@ dataformat tsv genome --inputfile ${INPUTDIR}/assembly_data_report.jsonl -- fiel
 **Table 1: Actinopterygii Species**
 | Class | Species | Common name | Accession Number |
 | --- | --- | --- | --- |
-| Fishes | *Danio rerio* | Zebrafish | x |
-| | *Oryzias latipes* | Medaka | x |
-| | *Takifugu rubripes* | Pufferfish | x |
+| Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 |
+| | *Oryzias latipes* | Medaka | GCF_053564925.1 |
+| | *Takifugu rubripes* | Pufferfish | GCF_901000725.3 |
 
 ### Protein and CDS File Statistics
 
