@@ -45,7 +45,7 @@ printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia gutta
 ##Download genomic data for each species in species.txt using datasets command cd bte
 while read -r SPECIES; do
     #Make name something readable 
-    OUTPUTNAME=$(sed 's/ /_/g' ${SPECIES})
+    OUTPUTNAME=${SPECIES// /_}
     ##Download and unzip the genomic data for each species
     datasets download genome taxon ${SPECIES} --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/${OUTPUTNAME}.zip
     unzip ${INPUTDIR}/${OUTPUTNAME}.zip -d ${INPUTDIR}/${OUTPUTNAME}
