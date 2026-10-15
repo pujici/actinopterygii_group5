@@ -34,9 +34,21 @@ Go to working directory and add three subdirectories:
 - Write down the scientific names from Table 1 (actinopterygii group).
 ```
 
-**Table 1: Actinopterygii Species**
+**Table 1**
 | Class | Species | Common name |
 | --- | --- | --- |
+| Mammals | *Homo sapiens* | Human |
+| | *Mus musculus* | Mouse |
+| | *Bos taurus* | Cow |
+| Birds | *Gallus gallus* | Chicken |
+| | *Taeniopygia guttata* | Zebra finch |
+| | *Anas platyrhynchos* | Mallard duck |
+| Reptiles | *Anolis carolinensis* | Green anole lizard |
+| | *Alligator mississippiensis* | American alligator |
+| | *Chrysemys picta* | Painted turtle |
+| Amphibians | *Xenopus tropicalis* | Western clawed frog |
+| | *Rana temporaria* | Common frog |
+| | *Bufo bufo* | Common toad |
 | Fishes | *Danio rerio* | Zebrafish |
 | | *Oryzias latipes* | Medaka |
 | | *Takifugu rubripes* | Pufferfish |
@@ -91,7 +103,7 @@ dataformat tsv genome --inputfile ${INPUTDIR}/assembly_data_report.jsonl -- fiel
 
 ## Create a new summaey file in output directory with column information from jsonl files
 ```
-**Table 1: Actinopterygii Species**
+**Table 2: Actinopterygii Species**
 | Class | Species | Common name | Accession Number |
 | --- | --- | --- | --- |
 | Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 |
@@ -117,7 +129,7 @@ seqkit stats-
 4. Repeat using all protein.faa files instead of cds.fna
 ```
 
-**Table 2: Protein and CDS Statistics**
+**Table 3: Protein and CDS Statistics**
 | Class | Species | Common name | Accession Number |
 | --- | --- | --- | --- |
 | Fishes | *Danio rerio* | Zebrafish | x |
