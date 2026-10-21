@@ -44,16 +44,17 @@ printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia gutta
 
 ##Download genomic data for each species in species.txt using datasets command cd bte
 while read -r SPECIES; do
-    #Make name something readable 
-    OUTPUTNAME=${SPECIES// /_}
+    #Make the two word name into a one word variable 
+    OUTPUTNAME=$(echo ${SPECIES} | tr ' ' '_')
+
     ##Download and unzip the genomic data for each species
     datasets download genome taxon ${SPECIES} --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/${OUTPUTNAME}.zip
     unzip ${INPUTDIR}/${OUTPUTNAME}.zip -d ${INPUTDIR}/${OUTPUTNAME}
 
     #move and rename cds.fna files 
-    mv ${INPUTDIR}/${OUTPUTNAME}/ncbi_dataset/data/GCF*/cds_from_genomic.fna ${INPUTDIR}/${OUTPUTNAME}_cds.fna
+    mv ${INPUTDIR}/${OUTPUTNAME}/ncbi_dataset/data/GCF_*/cds_from_genomic.fna ${INPUTDIR}/${OUTPUTNAME}_cds.fna
     #move and rename protein.faa files
-    mv ${INPUTDIR}/${OUTPUTNAME}/ncbi_dataset/data/GCF*/protein.faa ${INPUTDIR}/${OUTPUTNAME}_protein.faa
+    mv ${INPUTDIR}/${OUTPUTNAME}/ncbi_dataset/data/GCF_*/protein.faa ${INPUTDIR}/${OUTPUTNAME}_protein.faa
 
 done < ${INPUTDIR}/species.txt
 
