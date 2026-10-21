@@ -9,7 +9,7 @@
 #Description: 
 # This is the steps for collecting fish genomic data 
 
-# Usage: 
+# Usage: this script will download genomic data for a list of species, convert the assembly data report to a tsv file, and get statistics for each protein and cds file.
 
 
 #Required inpute file 
@@ -23,7 +23,7 @@
 ##Step 5: Get stats for each protein and cds file for each species and save to a summary file
 
 ##Variables for  Working Directory 
-WORKDIR="testing_genome_project"
+WORKDIR="genomics_project"
 INPUTDIR="${WORKDIR}/input_data"
 OUTPUTDIR="${WORKDIR}/output_data"
 ANALYSISDIR="${WORKDIR}/analysis"
