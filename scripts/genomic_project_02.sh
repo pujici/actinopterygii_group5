@@ -23,7 +23,7 @@
 ##Step 5: Get stats for each protein and cds file for each species and save to a summary file
 
 ##Variables for  Working Directory 
-WORKDIR="genomics_project"
+WORKDIR="testing_genome_project"
 INPUTDIR="${WORKDIR}/input_data"
 OUTPUTDIR="${WORKDIR}/output_data"
 ANALYSISDIR="${WORKDIR}/analysis"
@@ -37,7 +37,7 @@ mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}"
 ##Create species.txt and fill with fish species names
 touch ${INPUTDIR}/species.txt 
 
-printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia guttata\nAnas platyrhynchos\nAnolis carolinensis\nAlligator mississippiensis\nChrysemys picta\nXenopus tropicalis\nRana temporaria\nBufo bufo\nDanio rerio\nOryzias latipes\nTakifugu rubripes" > ${INPUTDIR}/species.txt
+printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia guttata\nAnas platyrhynchos\nAnolis carolinensis\nAlligator mississippiensis\nChrysemys picta\nXenopus tropicalis\nRana temporaria\nBufo bufo\nDanio rerio\nOryzias latipes\nTakifugu rubripes\n" > ${INPUTDIR}/species.txt
 #for SPECIES in ${LIST[@]}; do
 #    echo "${SPECIES}"
 #done >> ${INPUTDIR}/species.txt
@@ -48,7 +48,7 @@ while read -r SPECIES; do
     OUTPUTNAME=$(echo ${SPECIES} | tr ' ' '_')
 
     ##Download and unzip the genomic data for each species
-    datasets download genome taxon ${SPECIES} --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/${OUTPUTNAME}.zip
+    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename ${INPUTDIR}/${OUTPUTNAME}.zip
     unzip ${INPUTDIR}/${OUTPUTNAME}.zip -d ${INPUTDIR}/${OUTPUTNAME}
 
     #move and rename cds.fna files 
