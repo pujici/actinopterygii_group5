@@ -23,7 +23,7 @@
 ##Step 5: Get stats for each protein and cds file for each species and save to a summary file
 
 ##Variables for  Working Directory 
-WORKDIR="genomics_project"
+WORKDIR="testing_genomics_project"
 INPUTDIR="${WORKDIR}/input_data"
 OUTPUTDIR="${WORKDIR}/output_data"
 ANALYSISDIR="${WORKDIR}/analysis"
