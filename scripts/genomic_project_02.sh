@@ -37,10 +37,10 @@ mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}"
 ##Create species.txt and fill with fish species names
 touch ${INPUTDIR}/species.txt 
 
-printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia guttata\nAnas platyrhynchos\nAnolis carolinensis\nAlligator mississippiensis\nChrysemys picta\nXenopus tropicalis\nRana temporaria\nBufo bufo\nDanio rerio\nOryzias latipes\nTakifugu rubripes\n" > ${INPUTDIR}/species.txt
-#for SPECIES in ${LIST[@]}; do
-#    echo "${SPECIES}"
-#done >> ${INPUTDIR}/species.txt
+#printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia guttata\nAnas platyrhynchos\nAnolis carolinensis\nAlligator mississippiensis\nChrysemys picta\nXenopus tropicalis\nRana temporaria\nBufo bufo\nDanio rerio\nOryzias latipes\nTakifugu rubripes\n" > ${INPUTDIR}/species.txt
+for SPECIES in ${LIST[@]}; do
+    echo "${SPECIES}"
+done >> ${INPUTDIR}/species.txt
 
 ##Download genomic data for each species in species.txt using datasets command cd bte
 while read -r SPECIES; do
@@ -62,7 +62,7 @@ done < ${INPUTDIR}/species.txt
 ##Convert the assembly_data_report.jsonl files to a single tsv file for analysis
 cat ${INPUTDIR}/*/ncbi_dataset/data/assembly_data_report.jsonl > ${OUTPUTDIR}/assembly_data_report.jsonl
 
-dataformat tsv genome --inputfile ${INPUTDIR}/assembly_data_report.jsonl -- fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > ${OUTPUTDIR}/genomes_summary.tsv
+dataformat tsv genome --inputfile ${OUTPUTDIR}/assembly_data_report.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > ${OUTPUTDIR}/genomes_summary.tsv
 
 ##Get stats for each protein and cds file for each species and save to a summary file
 ##Check all _cds.fna files 
