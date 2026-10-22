@@ -125,21 +125,40 @@ seqkit stats-
 ```
 
 **Table 2: Actinopterygii Species**
-| Class | Species | Common name | Accession Number |
-| --- | --- | --- | --- |
-| Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 |
-| | *Oryzias latipes* | Medaka | GCF_053564925.1 |
-| | *Takifugu rubripes* | Pufferfish | GCF_901000725.3 |
+| Class | Species | Common name | Accession | Assembly | Genes |
+| --- | --- | --- | --- | --- | --- |
+| Mammals | *Homo sapiens* | Human | GCF_000001405.40 | GRCh38.p14 | 20076 |
+| | *Mus musculus* | Mouse | GCF_000001635.27 | GRCm39 | 22198 |
+| | *Bos taurus* | Cow | GCF_002263795.3 | ARS-UCD2.0 | 21667 |
+| Birds | *Gallus gallus* | Chicken | GCF_016699485.2 | bGalGal1.mat.broiler.GRCg7b | 18023 |
+| | *Taeniopygia guttata* | Zebra finch | GCF_048771995.1 | bTaeGut7.mat | 16799 |
+| | *Anas platyrhynchos* | Mallard duck | GCF_047663525.1 | IASCAAS_PekinDuck_T2T | 17676 |
+| Reptiles | *Anolis carolinensis* | Green anole lizard | GCF_035594765.1 | rAnoCar3.1.pri | 20447 |
+| | *Alligator mississippiensis* | American alligator | GCF_030867095.1 | rAllMis1 | 20269 |
+| | *Chrysemys picta bellii* | Painted turtle | GCF_011386835.1 | ASM1138683v2 | 25216 |
+| Amphibians | *Xenopus tropicalis* | Western clawed frog | GCF_000004195.4 | UCB_Xtro_10.0 | 21901 |
+| | *Rana temporaria* | Common frog | GCF_905171775.1 | aRanTem1.1 | 23707 |
+| | *Bufo bufo* | Common toad | GCF_905171765.1 | aBufBuf1.1 | 21517 |
+| Fishes | *Danio rerio* | Zebrafish | GCF_052040795.2 | GRCz13ab | 28509 |
+| | *Oryzias latipes* | Medaka | GCF_053564925.1 | Olatipes_Hd-rR_3.1 | 23581 |
+| | *Takifugu rubripes* | Pufferfish | GCF_901000725.3 | fTakRub1.3 | 22090 |
 
-EDIT LATER 
+~~~
+Column Description
 
-```
-Column 1:
-Column 2:
-Column 3:
-Column 4:
-```
+-Class: The group that the species belong to.
 
-```
+-Species: The scientific/latin name written in the order of genus and species
+
+-Common Name: Frequently used English name of the species
+
+-Accession: The NCBI RefSeq assembly ID, a unique identifier for one genome assembly.
+
+-Assembly: This refers to what is known as the name of the genome build which is given by the group that produced it. For example, `GRCh38.p14` is the Genome Reference Consortium's human build 38, patch 14.
+
+-Genes: This is then number of rprotein coding genes that are annotated in the assembly.
+
+
 Statistics differ between the protein and CDS files because protein files contain amino acid sequences while CDS files contain nucleotide sequences. This chnage will affect the length, order, and frequency of bases in each sequence of each species. These changes will cause the statistics to be variable between files.
-```
+
+~~~
