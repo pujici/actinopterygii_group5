@@ -37,10 +37,10 @@ mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}"
 ##Create species.txt and fill with fish species names
 touch ${INPUTDIR}/species.txt 
 
-#printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia guttata\nAnas platyrhynchos\nAnolis carolinensis\nAlligator mississippiensis\nChrysemys picta\nXenopus tropicalis\nRana temporaria\nBufo bufo\nDanio rerio\nOryzias latipes\nTakifugu rubripes\n" > ${INPUTDIR}/species.txt
-for SPECIES in ${LIST[@]}; do
-    echo "${SPECIES}"
-done >> ${INPUTDIR}/species.txt
+printf "Homo sapiens\nMus musculus\nBos taurus\nGallus gallus\nTaeniopygia guttata\nAnas platyrhynchos\nAnolis carolinensis\nAlligator mississippiensis\nChrysemys picta\nXenopus tropicalis\nRana temporaria\nBufo bufo\nDanio rerio\nOryzias latipes\nTakifugu rubripes\n" > ${INPUTDIR}/species.txt
+#for SPECIES in ${LIST[@]}; do 
+#    echo "${SPECIES}"
+#done >> ${INPUTDIR}/species.txt
 
 ##Download genomic data for each species in species.txt using datasets command cd bte
 while read -r SPECIES; do
