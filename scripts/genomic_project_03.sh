@@ -76,9 +76,7 @@ do
 
 #Remove pseudogenes and partial CDS 
 
-seqkit grep -n -r -p "protein_id=" $INPUTDIR/${NAME}_cds.fna
-    | seqkit grep -n -r -v -p "pseudo=true" -p "partial="
-    > "$ANALYSISDIR/${CODE}_complete.fna"
+seqkit grep -n -r -p "protein_id=" ${INPUTDIR}/${NAME}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > "$ANALYSISDIR/${CODE}_complete.fna"
 # This command should remove pseudogenes and partial CDS by filtering with grep for the full header.
 
 # Keep the longest CDS per gene
@@ -143,10 +141,10 @@ done 3< "$CODEFILE"
 
 # Statistics on all final files
 
-seqkit stats -a "$ANALYSISDIR"/*_longest.fna
+seqkit stats -a "$ANALYSISDIR"/*_longest.fna > "$ANALYSISDIR/stats_longest.txt"
 # This command runs seqkit stats on all the longest CDS files
 
-seqkit stats -a "$ORTHODIR"/*_protein.faa
+seqkit stats -a "$ORTHODIR"/*_protein.faa > "$ORTHODIR/stats_protein.txt"
 # This command runs seqkit stats on all the protein files
 
 echo "Done."
