@@ -19,7 +19,7 @@ WORKDIR="testing_genomics_project"
 INPUTDIR="${WORKDIR}/input_data"
 OUTPUTDIR="${WORKDIR}/output_data"
 ANALYSISDIR="${WORKDIR}/analysis"
-ORTHODIR="${WORKDIR}/${ANALYSISDIR}/orthofinder"
+ORTHODIR="${ANALYSISDIR}/orthofinder"
 
 CODEFILE="species_codes.txt"
 
@@ -31,10 +31,8 @@ COUNTS="${ANALYSISDIR}/sequence_counts.tsv"
 mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}" "${ORTHODIR}"
 # This command should make directories if not already existing
 
-#Updated code 10/24
 
 # Create folders and the species codes file
-
 if [ ! -s "$CODEFILE" ]
 then
 cat > "$CODEFILE" << 'EOF'
@@ -78,8 +76,8 @@ do
 
 #Remove pseudogenes and partial CDS 
 
-seqkit grep -n -r -p "protein_id=" "$CDS" \
-    | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" \
+seqkit grep -n -r -p "protein_id=" $INPUTDIR/${NAME}_cds.fna
+    | seqkit grep -n -r -v -p "pseudo=true" -p "partial="
     > "$ANALYSISDIR/${CODE}_complete.fna"
 # This command should remove pseudogenes and partial CDS by filtering with grep for the full header.
 
@@ -104,7 +102,7 @@ seqkit fx2tab -n "$ANALYSISDIR/${CODE}_longest.fna" \
     > "$ANALYSISDIR/${CODE}_original_headers.tmp"
 # This command should create a lookup table of original headers into a temp file.
 
-seqkit replace -n -p '.+' -r "${CODE}_{nr}" --nr-width 5 \
+seqkit replace -p '.+' -r "${CODE}_{nr}" --nr-width 5 \
     "$ANALYSISDIR/${CODE}_longest.fna" \
     > "$ANALYSISDIR/${CODE}_renamed_cds.fna"
 # This command should rename the headers and save a lookup table for the renamed files.
@@ -156,34 +154,3 @@ echo "  Final proteins for OrthoFinder: $ORTHODIR"
 echo "  Header lookup tables:           $ANALYSISDIR/*_headers_index.txt"
 echo "  Sequence counts per step:       $COUNTS"
 # This command prints a completion message when the script is finished
-
-
-
-
-
-
-
-#Work done in class 10/21
-
-# Create table for new headers from species list
-#printf "%-20s %s\n" "Homo_sapiens" "homSap" > ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Mus_musculus" "musMus" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Bos_taurus" "bosTau" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Gallus_gallus" "galGal" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Taeniopygia_guttata" "taeGut" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Anas_platyrhynchos" "anaPla" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Anolis_carolinensis" "anoCar" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Alligator_mississippiensis" "allMis" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Chrysemys_picta" "chrPic" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Xenopus_tropicalis" "xenTro" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Rana_temporaria" "ranTem" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Bufo_bufo" "bufBufo" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Danio_rerio" "danRer" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Oryzias_latipes" "oryLat" >> ${INPUTDIR}/new_headers.txt
-#printf "%-20s %s\n" "Takifugu_rubripes" "takRub" >> ${INPUTDIR}/new_headers.txt
-# Set up species code via filtering and renaming
-
-#while read -r SPECIES LABEL; do
-    #seqkit grep -n -r -p "protein_id=" ${INPUTDIR}/${SPECIES}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > ${ANALYSISDIR}/${LABEL}_complete.fna
-#done < ${INPUTDIR}/new_headers.txt
-# This command should remove pseudogenes and partial CDS 
