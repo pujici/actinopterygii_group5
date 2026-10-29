@@ -152,3 +152,5 @@ echo "  Final proteins for OrthoFinder: $ORTHODIR"
 echo "  Header lookup tables:           $ANALYSISDIR/*_headers_index.txt"
 echo "  Sequence counts per step:       $COUNTS"
 # This command prints a completion message when the script is finished
+
+#Testing to see if git is working?
