@@ -8,10 +8,10 @@
 
 # Purpose:     Find the orthologs of 15 vertebrate species using OrthoFinder.
 #              For each species it:
-#                1. runs an All-vs-all search of the protein sequences using DIAMOND
-#                2. clusters the proteins into orthogroups using OrthoFinder
-#                3. creates a gene tree based on the orthogroups
-#                4. creates a species tree based on the gene trees to tell apart orthologs from paralogs and to detect duplications
+#             1. runs an All-vs-all search of the protein sequences using DIAMOND
+#             2. clusters the proteins into orthogroups using OrthoFinder
+#             3. creates a gene tree based on the orthogroups
+#             4. creates a species tree based on the gene trees to tell apart orthologs from paralogs and to detect duplications
 
 # Requirements: OrthoFinder installed (and DIAMOND, which it uses). Have run 02 and 03 before this script.
 
