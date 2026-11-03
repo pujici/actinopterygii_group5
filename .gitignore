@@ -6,3 +6,7 @@ input_data/
 *.fasta
 *.zip
 *.gz
+# OrthoFinder results and intermediate files
+analysis/
+**/OrthoFinder/
+**/Results_*/
