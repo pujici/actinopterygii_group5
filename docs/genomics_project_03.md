@@ -227,18 +227,18 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 
 | Directory / file | What is inside? (your own words) | Number of files | Will we use it? For which step? |
 | --- | --- | --- | --- |
-| `Orthogroups/Orthogroups.tsv` | | | |
-| `Orthogroups/Orthogroups.GeneCount.tsv` | | | |
-| `Orthogroups/Orthogroups_SingleCopyOrthologues.txt` | | | |
-| `Orthogroups/Orthogroups_UnassignedGenes.tsv` | | | |
-| `Orthogroup_Sequences/` | | | |
-| `Single_Copy_Orthologue_Sequences/` | | | |
-| `Gene_Trees/` | | | |
-| `Resolved_Gene_Trees/` | | | |
-| `Species_Tree/` | | | |
-| `Orthologues/` | | | |
-| `Gene_Duplication_Events/` | | | |
-| `Comparative_Genomics_Statistics/` | | | |
+| `Orthogroups/Orthogroups.tsv` | A List of ID of each protein with the Code name and number of the protein for each Ortholog Gene | 1 | No |
+| `Orthogroups/Orthogroups.GeneCount.tsv` |A table of each gene and how many orthologs each species has for the gene|1 | Selection of which genes have single copies or have been lost to a class |
+| `Orthogroups/Orthogroups_SingleCopyOrthologues.txt` |List of all Orthologue Genes without the protein IDs |1 |No |
+| `Orthogroups/Orthogroups_UnassignedGenes.tsv` |The file includes one column titled `Orthogroup` and the following columns are the species identifier name. The entries beneath these species identifiers include the species identifier and a gene identifier. The columns appear to be quite empty with occasional entries. |1 |I think we will use this file when we a looking for gene loss and it appears that this file contains orthologs that don't necessarily match the regular orthologs |
+| `Orthogroup_Sequences/` |This directory generated a long list of FASTA files (`.fa`) files that seem to represent one orthogroup. Upon opening one of the files, it has a list of the amino acid seqeuences of the each ortholog of the 15 species that we pulled from othrofinder |29743|I believe this directory displays the assigned orthogroups so I think we will use this inconjunction with the unassigned file. Although there are nearly 30k files | |
+| `Single_Copy_Orthologue_Sequences/` |This directory includes a list of many fasta files (`.fa`) and within each file there is a single copy of a gene in each species. In other words, it includes one sequence per species  |5057 |I think we will be using this during our positive gene selection |
+| `Gene_Trees/` |We do not have this file| | |
+| `Resolved_Gene_Trees/` |This file contains the resolved gene trees for the orthogroups in a specific format. The trees show the evolutionary relationship between protein sequences. |1 |Yes, it can be used to show duplication of genes and evolutionary history of genes. |
+| `Species_Tree/` |Contains the species-level evolutionary tree showing relationships among all 15 species. Includes a concatenated alignment and tree files with node labels and rooted tree information. |3 |Yes, can be used for downstream analysis to understand evolutionary relationships and compare gene trees. |
+| `Orthologues/` |Protein orthologues for each species, tsv files |30 |Infer punitive gene losses|
+| `Gene_Duplication_Events/` |Gene Duplication Events, a Newwick phylogenetic tree | 2 |Identifies where gene duplication events occurred as species evolved and which genes are involved|Infer punitive gene losses |
+| `Comparative_Genomics_Statistics/` |Gene duplication events, orthologous relationships, and overall genomic similarities and differences across the species analyzed |9 |Infer gene punitive gene losses |
 | `Phylogenetic_Hierarchical_Orthogroups/` (only in some versions) | This directory holds files that show where common ancestors have divergent genes based on nodes of the full phylogentic tree; lets you zoom into certain parts of genetic trees to better see gene duplication or gene loss | 13 | Yes |
 | `WorkingDirectory/` | This directoty holds all of the intermediate files; or files that the computer is using to help it run the rest of the code and create trees and orthogroups | 270 | No |
 | `Log.txt` and `Citation.txt` | This file tells the reader which file was used for the computational work it just processed; as well as tells the reader where to find Trees and Clusters; the Citation file tells you who and what to cite if you arepubliching work using this software | 0 | No |
