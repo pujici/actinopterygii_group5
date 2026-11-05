@@ -41,7 +41,38 @@ Enter code here
 Goal: assign a short code to each species so the sequence headers are consistent.
 
 ```text
-Enter code here
+if [ ! -s "$CODEFILE" ]
+then
+cat > "$CODEFILE" << 'EOF'
+Homo_sapiens homSap
+Mus_musculus musMus
+Bos_taurus bosTau
+Gallus_gallus galGal
+Taeniopygia_guttata taeGut
+Anas_platyrhynchos anaPla
+Anolis_carolinensis anoCar
+Alligator_mississippiensis allMis
+Chrysemys_picta chrPic
+Xenopus_tropicalis xenTro
+Rana_temporaria ranTem
+Bufo_bufo bufBuf
+Danio_rerio danRer
+Oryzias_latipes oryLat
+Takifugu_rubripes takRub
+EOF
+fi
+
+printf "species\tcode\toriginal\tcomplete\tlongest\tfinal_protein\n" > "$COUNTS"
+
+while read -r NAME CODE <&3
+do
+    if [ -n "$ONLY" ] && [ "$CODE" != "$ONLY" ]
+    then
+        continue
+    fi
+
+ echo "=== Processing $NAME ($CODE) ==="
+
 ```
 
 | Species | Code |
@@ -67,7 +98,8 @@ Enter code here
 Use `seqkit grep` to keep records containing `protein_id=` and exclude pseudogenes and partial CDS.
 
 ```text
-Enter code here
+seqkit grep -n -r -p "protein_id=" ${INPUTDIR}/${NAME}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > "$ANALYSISDIR/${CODE}_complete.fna"
+
 ```
 
 ### Step 5: Keep the Longest CDS per Gene
@@ -75,7 +107,16 @@ Enter code here
 Select the longest CDS for each gene so that each gene is represented by only one sequence.
 
 ```text
-Enter code here
+seqkit fx2tab -n -l "$ANALYSISDIR/${CODE}_complete.fna" \
+    | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
+    | sort -t$'\t' -k1,1 -k3,3nr \
+    | awk -F'\t' '!seen[$1]++ {print $2}' \
+    > "$ANALYSISDIR/${CODE}_longest_ids.txt"
+
+seqkit grep -f "$ANALYSISDIR/${CODE}_longest_ids.txt" \
+    "$ANALYSISDIR/${CODE}_complete.fna" \
+    > "$ANALYSISDIR/${CODE}_longest.fna"
+
 ```
 
 ### Step 6: Rename the Sequences
@@ -83,7 +124,21 @@ Enter code here
 Rename the sequences using the species code and a five-digit number, such as `homSap_00001`. Save a mapping table connecting the new identifiers to the original headers and gene or protein identifiers.
 
 ```text
-Enter code here
+seqkit fx2tab -n "$ANALYSISDIR/${CODE}_longest.fna" \
+    > "$ANALYSISDIR/${CODE}_original_headers.tmp"
+
+seqkit replace -p '.+' -r "${CODE}_{nr}" --nr-width 5 \
+    "$ANALYSISDIR/${CODE}_longest.fna" \
+    > "$ANALYSISDIR/${CODE}_renamed_cds.fna"
+
+seqkit seq -n "$ANALYSISDIR/${CODE}_renamed_cds.fna" \
+    > "$ANALYSISDIR/${CODE}_new_ids.tmp"
+
+paste "$ANALYSISDIR/${CODE}_new_ids.tmp" "$ANALYSISDIR/${CODE}_original_headers.tmp" \
+    > "$ANALYSISDIR/${CODE}_headers_index.txt"
+
+rm "$ANALYSISDIR/${CODE}_new_ids.tmp" "$ANALYSISDIR/${CODE}_original_headers.tmp"
+
 ```
 
 ### Step 7: Translate CDS into Proteins
@@ -91,7 +146,19 @@ Enter code here
 Translate the filtered and renamed CDS sequences into protein sequences. Make sure the identifiers in the CDS and protein FASTA files match.
 
 ```text
-Enter code here
+
+seqkit translate --trim "$ANALYSISDIR/${CODE}_renamed_cds.fna" \
+    > "$ORTHODIR/${CODE}_protein.faa"
+
+N_ORIG=$(grep -c ">" "$CDS")
+N_COMPLETE=$(grep -c ">" "$ANALYSISDIR/${CODE}_complete.fna")
+N_LONGEST=$(grep -c ">" "$ANALYSISDIR/${CODE}_longest.fna")
+N_FINAL=$(grep -c ">" "$ORTHODIR/${CODE}_protein.faa")    
+
+printf "%s\t%s\t%s\t%s\t%s\t%s\n" "$NAME" "$CODE" "$N_ORIG" "$N_COMPLETE" "$N_LONGEST" "$N_FINAL" >> "$COUNTS"
+
+done 3< "$CODEFILE"
+
 ```
 
 ### Step 8: Compare Sequence Statistics
@@ -99,7 +166,10 @@ Enter code here
 Record the number of sequences at each stage to check that filtering and longest-isoform selection worked correctly.
 
 ```text
-Enter code here
+seqkit stats -a "$ANALYSISDIR"/*_longest.fna > "$ANALYSISDIR/stats_longest.txt"
+
+seqkit stats -a "$ORTHODIR"/*_protein.faa > "$ORTHODIR/stats_protein.txt"
+
 ```
 
 | Species Name | Species Code | Complete | Longest | Final_Protein |
@@ -133,7 +203,9 @@ Enter code here
 Create a separate script named `03_orthofinder.sh`. Submit the script for instructor review before running OrthoFinder. Open a GitHub Issue titled **OrthoFinder script ready for review** and tag the instructor.
 
 ```text
-Enter code here
+
+orthofinder -f "$ORTHODIR" -t "$THREADS" -a "$ANALYSIS_THREADS"
+
 ```
 
 ### Expected OrthoFinder Outputs
@@ -145,6 +217,99 @@ Enter code here
 - Gene duplication events
 - Comparative genomics statistics
 ```
+
+### 1. Orthofinder Outputs
+
+Explore the OrthoFinder reslts
+
+We gave OrthoFinder 15 protein files. How many files did it give us back?
+
+
+| Directory / file | What is inside? (your own words) | Number of files | Will we use it? For which step? |
+| --- | --- | --- | --- |
+| `Orthogroups/Orthogroups.tsv` | | | |
+| `Orthogroups/Orthogroups.GeneCount.tsv` | | | |
+| `Orthogroups/Orthogroups_SingleCopyOrthologues.txt` | | | |
+| `Orthogroups/Orthogroups_UnassignedGenes.tsv` | | | |
+| `Orthogroup_Sequences/` | | | |
+| `Single_Copy_Orthologue_Sequences/` | | | |
+| `Gene_Trees/` | | | |
+| `Resolved_Gene_Trees/` | | | |
+| `Species_Tree/` | | | |
+| `Orthologues/` | | | |
+| `Gene_Duplication_Events/` | | | |
+| `Comparative_Genomics_Statistics/` | | | |
+| `Phylogenetic_Hierarchical_Orthogroups/` (only in some versions) | This directory holds files that show where common ancestors have divergent genes based on nodes of the full phylogentic tree; lets you zoom into certain parts of genetic trees to better see gene duplication or gene loss | 13 | Yes |
+| `WorkingDirectory/` | This directoty holds all of the intermediate files; or files that the computer is using to help it run the rest of the code and create trees and orthogroups | 270 | No |
+| `Log.txt` and `Citation.txt` | This file tells the reader which file was used for the computational work it just processed; as well as tells the reader where to find Trees and Clusters; the Citation file tells you who and what to cite if you arepubliching work using this software | 0 | No |
+
+
+Question: Answer these by looking at the files (write the command you used for each one):
+
+What is the difference between Orthogroups.tsv and Orthogroups.GeneCount.tsv? 
+
+Which one would you use to find the gene names of an orthogroup, and 
+
+which one to find how many copies each species has?
+
+
+Pick one orthogroup from Orthogroups_SingleCopyOrthologues.txt. 
+
+How many sequences does its file in Single_Copy_Orthologue_Sequences/ have? Why that number?
+
+
+Pick one large orthogroup (e.g. OG0000000). How many genes does it have?
+
+
+Open Orthologues/. How is it organized? What would you open to find the mouse ortholog of a human gene?
+
+Look at the gene names inside any file. Can you tell which gene homSap_00123 is? 
+
+What file do you need to translate it back to a gene name?
+
+
+
+
+Open Comparative_Genomics_Statistics/Statistics_Overall.tsv and Statistics_PerSpecies.tsv.
+
+
+Table: Species Report
+
+
+| Species | Number of genes | Number (%) of genes in Orthogroups | Number of unassigned genes | Number of genes in species-specific orthogroups |
+| --- | --- | --- | --- |
+| `homSap` | | | | |
+| `musMus` | | | | |
+| `bosTau` | | | | |
+| `galGal` | | | | |
+| `taeGut` | | | | |
+| `anaPla` | | | | |
+| `anoCar` | | | | |
+| `allMis` | | | | |
+| `chrPic` | | | | |
+| `xenTro` | | | | |
+| `ranTro` | | | | |
+| `bufBuf` | | | | |
+| `danRer` | | | | |
+| `oryLat` | | | | |
+| `takRub` | | | | |
+
+
+> - What % of all genes was assigned to orthogroups? Is any species far below the others? Why could that happen?
+
+> - How many orthogroups contain **all** species? How many are **single-copy** in all species?
+
+> - Teleost fishes had an extra whole-genome duplication. How do you think this affects the number of single-copy orthogroups across our 15 species?
+
+> - Compare the number of genes per species with the numbers from your Part III table (after keeping the longest CDS). Do they match? They must! If they don't, what went wrong?
+
+
+### 2. Count, edit and filter the orthogroup table
+
+!!! NOTE!!! NEW SCRIPT MADE FOR THIS PART!!! Calling it _04.sh
+
+
+
 
 ### Final Notes
 
