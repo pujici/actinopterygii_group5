@@ -308,7 +308,35 @@ Table: Species Report
 
 !!! NOTE!!! NEW SCRIPT MADE FOR THIS PART!!! Calling it _04.sh
 
+Look at the column names in :`Orthogroups.GeneCount.tsv` using `head -n 1`
 
+- Replace the original species name in resut files with our species codes from before
+
+- Use a loop: chane header names; can use the "sed" command for substitution
+
+
+
+#### 3. Filter the table
+
+| Filter | Rule | Biological question | Next step |
+| --- | --- | --- | --- |
+| Single copy in all | every species = 1 | Which genes can we compare 1-to-1 across all species? | **Selection** |
+| Lost in my class | my 3 species = 0, all others ≥ 1 | Which genes were potentially lost in my lineage? | **Gene losses** |
+
+
+>[!IMPORTANT] Markdown report
+> **Each member** should think about two workflows: (**NO CODING, JUST THINK ABOUT THE STRATEGY AND THE LOGIC YOU WOULD FOLLOW**)
+
+> 1. How would you filter the the data to get only rows with single copy orthologs present in ALL the species.
+
+> 2. How to filter data to get only rows with Orthogroups present in all the species except your group of interest. 
+
+>Write down your name and the workflow in the markdown document (each member should do this).
+
+> Once everyone wrote their strategies, notify me before moving to the next step.
+
+Casey: I would make a loop that goes through each row and looks for only cells with 15 total orthologs; it would be told to ignore any cells/rows with a number other than 15 total
+    Then, filter for cells/rows that are made up of only the number 1; ensuring that each total column is 15 because there are 15 species with only 1 ortholog each.
 
 
 ### Final Notes
