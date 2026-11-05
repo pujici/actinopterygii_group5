@@ -247,23 +247,25 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 Question: Answer these by looking at the files (write the command you used for each one):
 
 What is the difference between Orthogroups.tsv and Orthogroups.GeneCount.tsv? 
-
-Which one would you use to find the gene names of an orthogroup, and 
-
-which one to find how many copies each species has?
+‘Orthogroups.tsv’ lists the ID of each protein listed for each ortholog and ‘Orthogroups.GeneCount.tsv’ is a table that counts how many copies of each ortholog are found per species. ‘Orthogroups.GeneCount.tsv’ would be used to find how many copies each species has.
 
 
-Pick one orthogroup from Orthogroups_SingleCopyOrthologues.txt. 
+Which one would you use to find the gene names of an orthogroup, and which one to find how many copies each species has?
 
-How many sequences does its file in Single_Copy_Orthologue_Sequences/ have? Why that number?
+Pick one orthogroup from Orthogroups_SingleCopyOrthologues.txt: 
+How many sequences does its file in Single_Copy_Orthologue_Sequences/ have? 
+Why that number?
 
 
-Pick one large orthogroup (e.g. OG0000000). How many genes does it have?
+Pick one large orthogroup (e.g. OG0000000):
+How many genes does it have?
 
 
-Open Orthologues/. How is it organized? What would you open to find the mouse ortholog of a human gene?
+Open Orthologues/. 
+How is it organized? What would you open to find the mouse ortholog of a human gene?
 
-Look at the gene names inside any file. Can you tell which gene homSap_00123 is? 
+Look at the gene names inside any file. 
+Can you tell which gene homSap_00123 is? 
 
 What file do you need to translate it back to a gene name?
 
