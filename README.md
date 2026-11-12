@@ -17,8 +17,8 @@ Write the description of the repository
 
 | Name | GitHub username | Pipeline step | My favorite species of our class, and why |
 | --- | --- | --- | --- |
-| Noah Christe | noahchriste | 3. Alignments | FISHIES!!!!  because go FISHIES!!!!!|
+| Noah Christe | noahchriste | Enrichment analysis | FISHIES!!!!  because go FISHIES!!!!!|
 | Casey R | cassraul | Single-copy orthologs | Stickleback, cute | 
-| Sophie | sgoubert | Enrichment analysis | pufferfish because they are cute and round |
+| Sophie | sgoubert | Alignments | pufferfish because they are cute and round |
 | Ivona | pujici | BLAST validation of putative gene losses | Mackerels |
 | Ashleen | akkal2 | selection analysis | Betas |
