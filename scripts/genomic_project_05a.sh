@@ -30,25 +30,26 @@ ANALYSISDIR="${WORKDIR}/analysis"
 ORTHODIR="${ANALYSISDIR}/orthofinder"
 SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
 
-CODEFILE="species_codes.txt"
+# CODEFILE="species_codes.txt"
 
-COUNTS="${ANALYSISDIR}/sequence_counts.tsv"
+# COUNTS="${ANALYSISDIR}/sequence_counts.tsv"
 
 #ARRAY for species.txt
 #SPECIES=("Homo sapiens" "Mus musculus" "Bos taurus" "Gallus gallus" "Taeniopygia guttata" "Anas platyrhynchos" "Anolis carolinensis" "Alligator mississippiensis" "Chrysemys picta" "Xenopus tropicalis" "Rana temporaria" "Bufo bufo" "Danio rerio" "Oryzias latipes" "Takifugu rubripes")
 
-mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}" "${ORTHODIR}" "${SELECTIONDIR}"
+# mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}" "${ORTHODIR}" "${SELECTIONDIR}"
 # This command should make directories if not already existing
 
 # Create a loop to grep homo sapeins from all ortho groups -> create table 
 
 #HomSap | Gene ID | OG
 # A two column table with homsap header and the gene name
-sed 's/lcl.*.[gene=//g;s/].*//g' homSap_headers_index.txt homSap_gene_ids.txt 
-grep homSap OG* > homSap_Og.txt 
-
+sed 's/lcl.*.[gene=//g;s/].*//g' ${ANALYSISDIR}/homSap_headers_index.txt > ${ANALYSISDIR}/homSap_gene_ids.txt
+grep homSap ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG* > ${ANALYSISDIR}/homSap_Og.txt
+    
 while read -r HOMSAP GENE
+do
 
-    grep HOMSAP homSap_OG.txt && echo $GENE
+    grep $HOMSAP ${ANALYSISDIR}/homSap_Og.txt && echo $GENE
 
-done > homSap_gene_ids.txt
+done > ${ANALYSISDIR}/homSap_gene_ids.txt
