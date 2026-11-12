@@ -13,16 +13,13 @@
 
 # workflow
 # 1. Copy and rename the nucleotide and protein filename with a gene ID (each orthogroup has a gene with sequence, single-copy should have one copy per species)
-# - For each species, read *_header_index.txt
-#       Contains species names and gene ID and OG number
-#       Pick human as reference
-# - Match species code to species name
-#       Make a loop grep column 1 (species name) and column 3 (gene name)
-#       Create a new file with the gene name and species code
-# - Match gene ID variable to orthogroup from the ortho
+# - For each species, read homsap_header_index.txt for column 1 and 3
+#       Pick human as reference (input data)
+#       Read .fa files from Single_Copy_orthogroups, if homosap is present, fill in Orthogroup column
+#       Match species code to species name in a table
 # 2. Remove stop codon from nucleotide and protein sequence using SeqKit
 # 3. Download PAL2NAL to create codon alignments from protein and nucleotide alignments
-# 4. Run MAFFT and PAL2NAL 
+# 4. Run MAFFT and PAL2NAL to make alignments for each orthogroup
 
 ##Variables for  Working Directory 
 
@@ -45,3 +42,13 @@ mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}" "${ORTHODIR}" "${SELECTIO
 
 # Create a loop to grep homo sapeins from all ortho groups -> create table 
 
+#HomSap | Gene ID | OG
+# A two column table with homsap header and the gene name
+sed 's/lcl.*.[gene=//g;s/].*//g' homSap_headers_index.txt homSap_gene_ids.txt 
+grep homSap OG* > homSap_Og.txt 
+
+while read -r HOMSAP GENE
+
+    grep HOMSAP homSap_OG.txt && echo $GENE
+
+done > homSap_gene_ids.txt
