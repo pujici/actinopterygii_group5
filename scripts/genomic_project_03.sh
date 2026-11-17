@@ -82,9 +82,9 @@ seqkit grep -n -r -p "protein_id=" ${INPUTDIR}/${NAME}_cds.fna | seqkit grep -n 
 # Keep the longest CDS per gene
 
 seqkit fx2tab -n -l "$ANALYSISDIR/${CODE}_complete.fna" \
-    | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
-    | sort -t$'\t' -k1,1 -k3,3nr \
-    | awk -F'\t' '!seen[$1]++ {print $2}' \
+    | awk -F $'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
+    | sort -t $'\t' -k1,1 -k3,3nr \
+    | awk -F $'\t' '!seen[$1]++ {print $2}' \
     > "$ANALYSISDIR/${CODE}_longest_ids.txt"
 # This command should keep the longest CDS per gene by turning the FASTA into a table that is tab seperated for the computer to read and only keep the wanted information. Then it saves the list with one ID per gene (the longest).
 
