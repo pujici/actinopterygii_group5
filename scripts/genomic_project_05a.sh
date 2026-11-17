@@ -44,6 +44,8 @@ SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
 
 #HomSap | Gene ID | OG
 # A two column table with homsap header and the gene name
+for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG*; do
+
 sed 's/lcl.*.[gene=//g;s/].*//g' ${ANALYSISDIR}/homSap_headers_index.txt > ${ANALYSISDIR}/homSap_gene_ids.txt
 grep homSap ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG* > ${ANALYSISDIR}/homSap_Og.txt
     
