@@ -55,9 +55,34 @@ for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequenc
 # 3. The gene name from the headers inde; [gene=SOD1] -> SOD1]
     GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 
-    printf "%s\t%s\t%s\n" "${OG}" "${HUMAN_ID}" "${GENE}"
+    echo -e "${OG}\t${HUMAN_ID}\t${GENE}"
 
-done > ${ANALYSISDIR}/og_gene_table.txt
+done > og_gene_table.txt
+
+# Get headers from proteins Orthogroup:
+
+for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/*.fa; do
+
+    # Get orthogroup name
+    OG=$(basename ${FILE} .fa)
+
+    # Extract sequence headers
+    seqkit seq -n -i ${FILE} > ${SELECTIONDIR}/${OG}_header.txt
+
+    # Extract corresponding CDS sequences
+    seqkit grep -f ${SELECTIONDIR}/${OG}_header.txt ${INPUTDIR}/all_species_cds.fna > ${SELECTIONDIR}/${OG}_GeneID.fna
+
+done
+
+
+
+
+
+
+
+
+
+
 
 
 #sed 's/lcl.*.[gene=//g;s/].*//g' ${ANALYSISDIR}/homSap_headers_index.txt > ${ANALYSISDIR}/homSap_gene_ids.txt
