@@ -44,14 +44,53 @@ SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
 
 #HomSap | Gene ID | OG
 # A two column table with homsap header and the gene name
-for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG*; do
 
-sed 's/lcl.*.[gene=//g;s/].*//g' ${ANALYSISDIR}/homSap_headers_index.txt > ${ANALYSISDIR}/homSap_gene_ids.txt
-grep homSap ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG* > ${ANALYSISDIR}/homSap_Og.txt
+for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/*.fa; do
+# 1. Get orthogroup name from the file name using basename
+    OG=$(basename ${FILE} | sed 's/.fa//g')
+
+# 2. Get the human header inside each orthogroup
+    HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
+
+# 3. The gene name from the headers inde; [gene=SOD1] -> SOD1]
+    GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
+
+    echo -e "${OG}\t${HUMAN_ID}\t${GENE}"
+
+done > og_gene_table.txt
+
+# Get headers from proteins Orthogroup:
+
+for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/*.fa; do
+
+    # Get orthogroup name
+    OG=$(basename ${FILE} .fa)
+
+    # Extract sequence headers
+    seqkit seq -n -i ${FILE} > ${SELECTIONDIR}/${OG}_header.txt
+
+    # Extract corresponding CDS sequences
+    seqkit grep -f ${SELECTIONDIR}/${OG}_header.txt ${INPUTDIR}/all_species_cds.fna > ${SELECTIONDIR}/${OG}_GeneID.fna
+
+done
+
+
+
+
+
+
+
+
+
+
+
+
+#sed 's/lcl.*.[gene=//g;s/].*//g' ${ANALYSISDIR}/homSap_headers_index.txt > ${ANALYSISDIR}/homSap_gene_ids.txt
+#grep homSap ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG* > ${ANALYSISDIR}/homSap_Og.txt
     
-while read -r HOMSAP GENE
-do
+#while read -r HOMSAP GENE
+#do
 
-    grep $HOMSAP ${ANALYSISDIR}/homSap_Og.txt && echo $GENE
+    #grep $HOMSAP ${ANALYSISDIR}/homSap_Og.txt && echo $GENE
 
-done > ${ANALYSISDIR}/homSap_gene_ids.txt
+#done > ${ANALYSISDIR}/homSap_gene_ids.txt
