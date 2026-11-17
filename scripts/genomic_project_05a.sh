@@ -50,14 +50,15 @@ for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequenc
     OG=$(basename ${FILE} | sed 's/.fa//g')
 
 # 2. Get the human header inside each orthogroup
-    HUMAN_ID=$(seqkit seq -. -i ${FILE} | grep 'homSap')
+    HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
 
 # 3. The gene name from the headers inde; [gene=SOD1] -> SOD1]
     GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 
-    echo -e "${OG}\t${HUMAN_ID}\t${GENE}"
+    printf "%s\t%s\t%s\n" "${OG}" "${HUMAN_ID}" "${GENE}"
 
-done > og_gene_table.txt
+done > ${ANALYSISDIR}/og_gene_table.txt
+
 
 #sed 's/lcl.*.[gene=//g;s/].*//g' ${ANALYSISDIR}/homSap_headers_index.txt > ${ANALYSISDIR}/homSap_gene_ids.txt
 #grep homSap ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/OG* > ${ANALYSISDIR}/homSap_Og.txt
