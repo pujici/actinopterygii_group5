@@ -29,6 +29,9 @@ OUTPUTDIR="${WORKDIR}/output_data"
 ANALYSISDIR="${WORKDIR}/analysis"
 ORTHODIR="${ANALYSISDIR}/orthofinder"
 SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
+PAL2NAL=btec_640/PAL2NAL 
+ORTHOCOMPLETE=${ORTHODIR}/OrthoFinder/Results_Oct29
+
 
 # CODEFILE="species_codes.txt"
 
@@ -55,27 +58,46 @@ for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequenc
 # 3. The gene name from the headers inde; [gene=SOD1] -> SOD1]
     GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 
-    printf "${OG}\t${HUMAN_ID}\t${GENE}"
+    printf "${OG}\t${HUMAN_ID}\t${GENE}\n"
 
-done > ${ANALYSISDIR}/og_gene_table.txt
+done > ${ANALYSISDIR}new_og_gene_table.txt
 
 # Get headers from proteins Orthogroup:
+
 #Create file names for OG_GENE.fna 
 while read -r OG HEADER GENE; 
 do 
 #Create OG_HEADER.txt to read a OG header 
 seqkit seq -n -i ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/${OG}.fa > ${ANALYSISDIR}/${OG}_HEADER.txt
 #Rename OG.fna as OG_GENE.fna and save to selection_analysis directory
-seqkit grep -f ${ANALYSISDIR}/${OG}_HEADER.txt ${INPUTDIR}/*_cds.fna >> ${ANALYSISDIR}/${OG}_${GENE}.fna
+seqkit grep -f ${ANALYSISDIR}/${OG}_HEADER.txt ${ANALYSISDIR}/*_cds.fna >> ${ANALYSISDIR}/${OG}_${GENE}.fna
 
-done < ${ANALYSISDIR}/og_gene_table.txt
+done < ${ANALYSISDIR}/new_og_gene_table.txt
 
+## Create a log file with all the Orthogroups names to assign a PREFIX
 
+ls ${ORTHOCOMPLETE}/Single_Copy_Orthologue_Sequences | sed 's/\.fa$//' > ${SELECTION_DIR}/OG_prefix.txt
 
+# Remove stop codons and make alignments
 
+while read -r PREFIX
+do
+# 1. Remove the stop codon at the end of the PROTEIN sequences
+    seqkit replace -s -p '\*$' -r '' ${ORTHOCOMPLETE}/Single_Copy_Orthologue_Sequences/${PREFIX}.fa > ${SELECTION_DIR}/${PREFIX}_protein_final.faa
 
+# 2. Remove the stop codon at the end of the CDS sequences
+    seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${ANALYSISDIR}/${PREFIX}_*.fasta > ${SELECTION_DIR}/${PREFIX}_cds_final.fasta
 
+# 3. Protein alignment
+    mafft --auto --quiet ${SELECTION_DIR}/${PREFIX}_protein_final.faa > ${SELECTION_DIR}/${PREFIX}_protein.aln
 
+# 4. Codon alignment
+    ${PAL2NAL} ${SELECTION_DIR}/${PREFIX}_protein.aln ${SELECTION_DIR}/${PREFIX}_cds_final.fasta -output fasta > ${SELECTION_DIR}/${PREFIX}_codon_aln.fasta
+
+# 5. Remove the numbers from the headers: homSap_125 -> homSap
+    seqkit replace -p '_[0-9]+$' -r '' ${SELECTION_DIR}/${PREFIX}_codon_aln.fasta > ${SELECTION_DIR}/${PREFIX}_final_aln.fasta
+
+done < ${SELECTION_DIR}/OG_prefix.txt
 
 
 
