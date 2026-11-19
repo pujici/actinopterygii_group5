@@ -55,26 +55,20 @@ for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequenc
 # 3. The gene name from the headers inde; [gene=SOD1] -> SOD1]
     GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 
-    echo -e "${OG}\t${HUMAN_ID}\t${GENE}"
+    printf "${OG}\t${HUMAN_ID}\t${GENE}"
 
-done > og_gene_table.txt
+done > ${ANALYSISDIR}/og_gene_table.txt
 
 # Get headers from proteins Orthogroup:
+#Create file names for OG_GENE.fna 
+while read -r OG HEADER GENE; 
+do 
+#Create OG_HEADER.txt to read a OG header 
+seqkit seq -n -i ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/${OG}.fa > ${ANALYSISDIR}/${OG}_HEADER.txt
+#Rename OG.fna as OG_GENE.fna and save to selection_analysis directory
+seqkit grep -f ${ANALYSISDIR}/${OG}_HEADER.txt ${INPUTDIR}/*_cds.fna >> ${ANALYSISDIR}/${OG}_${GENE}.fna
 
-for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/*.fa; do
-
-    # Get orthogroup name
-    OG=$(basename ${FILE} .fa)
-
-    # Extract sequence headers
-    seqkit seq -n -i ${FILE} > ${SELECTIONDIR}/${OG}_header.txt
-
-    # Extract corresponding CDS sequences
-    seqkit grep -f ${SELECTIONDIR}/${OG}_header.txt ${INPUTDIR}/all_species_cds.fna > ${SELECTIONDIR}/${OG}_GeneID.fna
-
-done
-
-
+done < ${ANALYSISDIR}/og_gene_table.txt
 
 
 
