@@ -2,7 +2,7 @@ Genome Project: Part 5a
 
 ## Authors: Sophie Goubert, Ashleen Akkal, Ivona Pujic, Noah Christe, Cassandra Raul
 
-## Date: Nov 16, 2026
+## Date: Nov 18, 2026
 ### Version control through GitHub
 
 ### How to Run:
@@ -15,8 +15,8 @@ Genome Project: Part 5a
 
 ```
 Goals:
-1. Create a nuceotide file for each single copy Orthogroup
-2. Give each protein and CDS file a meaningful name by renaming with Orthogroup Number and Gene ID
+1. Give each protein and CDS file a meaningful name by renaming with Orthogroup Number and Gene ID
+2. Create a nuceotide file for each single copy Orthogroup 
 3. Make the names in the tree and protein alignments identical
 4. Use MAFFT and PAL2NAL to create protein alignments for each Single Copy Orthogroup
 ```
@@ -25,6 +25,7 @@ For the selection analysis:
 
 All gene names should be identical for all 15 species. 
 Your selection analysis filtered out genes that did not appear in all 15 species, so per NCBI nomenclature, your resulting genes should all be conserved.
+
 
 ## **Step: Create Renaming Index**
 
@@ -47,26 +48,37 @@ HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
 GENE=$(grep -w "${HUMAN_ID}" homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 # This command will pull the gene name from the headers index and remove the wording around the gene ID
 
-echo -e "${OG}\t${HUMAN_ID}\t${GENE}"
+printf /n "${OG}\t${HUMAN_ID}\t${GENE}"
 # This command will print the three variables above in a three column table
 
 done > og_gene_table.txt
 # This command will print the three column tabke made above into a new text file
 ```
 
-## **Step: Rename Files**
+## **Step: Rename Files and Populate**
 
-Insert Code Here:
+To rename the files with the information in the index created above, we will use a loop to connect the index to the headers of new files and populate the corrosponding files.
+
+The code for this will be:
+
+```
+while read -r OG HEADER GENE; 
+do 
+#Create OG_HEADER.txt to read a OG header 
+seqkit seq -n -i ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/${OG}.fa > ${ANALYSISDIR}/${OG}_HEADER.txt
+#Rename OG.fna as OG_GENE.fna and save to selection_analysis directory
+seqkit grep -f ${ANALYSISDIR}/${OG}_HEADER.txt ${ANALYSISDIR}/*_cds.fna >> ${ANALYSISDIR}/${OG}_${GENE}.fna
+
+done < ${ANALYSISDIR}/og_gene_table.txt
+
 
 ```
 
-```
+_Note: This step will create the new files with meaningful names and then subsequently populate those files with the nucleotide sequences for later use._ 
 
-## **Step: Populate Renamed Files with Nucleotides**
+_The file names for the protein and nuclotide sequences are now identical._
 
-```
 
-```
 
 ## **Step: Removal of Stop Codons**
 
