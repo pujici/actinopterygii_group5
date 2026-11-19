@@ -29,7 +29,7 @@ OUTPUTDIR="${WORKDIR}/output_data"
 ANALYSISDIR="${WORKDIR}/analysis"
 ORTHODIR="${ANALYSISDIR}/orthofinder"
 SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
-PAL2NAL=btec_640/PAL2NAL 
+PAL2NAL="btec_640/PAL2NAL"
 ORTHOCOMPLETE=${ORTHODIR}/OrthoFinder/Results_Oct29
 
 
@@ -48,35 +48,37 @@ ORTHOCOMPLETE=${ORTHODIR}/OrthoFinder/Results_Oct29
 #HomSap | Gene ID | OG
 # A two column table with homsap header and the gene name
 
-for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/*.fa; do
+#for FILE in ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/*.fa; do
 # 1. Get orthogroup name from the file name using basename
-    OG=$(basename ${FILE} | sed 's/.fa//g')
+ #   OG=$(basename ${FILE} | sed 's/.fa//g')
 
 # 2. Get the human header inside each orthogroup
-    HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
+ #   HUMAN_ID=$(seqkit seq -n -i ${FILE} | grep 'homSap')
 
 # 3. The gene name from the headers inde; [gene=SOD1] -> SOD1]
-    GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
+ #   GENE=$(grep -w "${HUMAN_ID}" ${ANALYSISDIR}/homSap_headers_index.txt | grep -o 'gene=[^]]*' | sed 's/gene=//g')
 
-    printf "${OG}\t${HUMAN_ID}\t${GENE}\n"
+ #   printf "${OG}\t${HUMAN_ID}\t${GENE}\n"
 
-done > ${ANALYSISDIR}new_og_gene_table.txt
+#done > ${ANALYSISDIR}new_og_gene_table.txt
 
 # Get headers from proteins Orthogroup:
 
 #Create file names for OG_GENE.fna 
-while read -r OG HEADER GENE; 
-do 
+#while read -r OG HEADER GENE; 
+#do 
 #Create OG_HEADER.txt to read a OG header 
-seqkit seq -n -i ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/${OG}.fa > ${ANALYSISDIR}/${OG}_HEADER.txt
+#seqkit seq -n -i ${ORTHODIR}/OrthoFinder/Results_Oct29/Single_Copy_Orthologue_Sequences/${OG}.fa > ${ANALYSISDIR}/${OG}_HEADER.txt
 #Rename OG.fna as OG_GENE.fna and save to selection_analysis directory
-seqkit grep -f ${ANALYSISDIR}/${OG}_HEADER.txt ${ANALYSISDIR}/*_cds.fna >> ${ANALYSISDIR}/${OG}_${GENE}.fna
+#seqkit grep -f ${ANALYSISDIR}/${OG}_HEADER.txt ${ANALYSISDIR}/*_cds.fna >> ${ANALYSISDIR}/${OG}_${GENE}.fna
 
-done < ${ANALYSISDIR}/new_og_gene_table.txt
+#done < ${ANALYSISDIR}/new_og_gene_table.txt
 
 ## Create a log file with all the Orthogroups names to assign a PREFIX
 
-ls ${ORTHOCOMPLETE}/Single_Copy_Orthologue_Sequences | sed 's/\.fa$//' > ${SELECTION_DIR}/OG_prefix.txt
+ls ${ORTHOCOMPLETE}/Single_Copy_Orthologue_Sequences/* | sed 's/\.fa//' > OG_prefix.txt
+
+cp OG_prefix.txt ${SELECTIONDIR}/
 
 # Remove stop codons and make alignments
 
