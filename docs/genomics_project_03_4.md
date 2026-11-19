@@ -89,7 +89,7 @@ do
 | *Oryzias latipes* | oryLat |
 | *Takifugu rubripes* | takRub |
 
-### Step: Remove Pseudogenes and Partial CDS
+### Step 2: Remove Pseudogenes and Partial CDS
 
 Use `seqkit grep` to keep records containing `protein_id=` and exclude pseudogenes and partial CDS.
 
@@ -241,7 +241,7 @@ Explore the OrthoFinder results
 
 We gave OrthoFinder 15 protein files. How many files did it give us back?
 
-
+**Table 1**
 | Directory / file | What is inside? (your own words) | Number of files | Will we use it? For which step? |
 | --- | --- | --- | --- |
 | `Orthogroups/Orthogroups.tsv` | A List of ID of each protein with the Code name and number of the protein for each Ortholog Gene | 1 | No |
@@ -261,66 +261,86 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 | `Log.txt` and `Citation.txt` | This file tells the reader which file was used for the computational work it just processed; as well as tells the reader where to find Trees and Clusters; the Citation file tells you who and what to cite if you arepubliching work using this software | 0 | No |
 
 
-Question: Answer these by looking at the files (write the command you used for each one):
 
-What is the difference between Orthogroups.tsv and Orthogroups.GeneCount.tsv? 
-‘Orthogroups.tsv’ lists the ID of each protein listed for each ortholog and ‘Orthogroups.GeneCount.tsv’ is a table that counts how many copies of each ortholog are found per species. ‘Orthogroups.GeneCount.tsv’ would be used to find how many copies each species has.
+>❓ **Question**: Answer these by looking at the files (write the command you used for each one):
+> 1. What is the difference between `Orthogroups.tsv` and `Orthogroups.GeneCount.tsv`? Which one would you use to find the **gene names** of an orthogroup, and which one to find **how many copies** each species has?
+> 
+> ***Answer:*** `Orthogroups.tsv` lists the ID of each protein listed for each ortholog and `Orthogroups.GeneCount.tsv` is a table that counts how many copies of each ortholog are found per species. `Orthogroups.GeneCount.tsv` would be used to find how many copies each species has.
+>
+> ``` 
+>*Commands used*
+> cd [*folder where you downloaded Orthofinder results*]
+> cat Orthogroups.tsv
+> ```
+
+> 2. Pick one orthogroup from `Orthogroups_SingleCopyOrthologues.txt`. How many sequences does its file in `Single_Copy_Orthologue_Sequences/` have? Why that number?
+>
+> ***Answer:*** Choosing the OG0006439, we identify that there are 15 sequences in this fasta. We get 15 because there is one sequence per species.
+>
+> ```
+> cd Single_Copy_Orthologue_Sequences
+> grep -c ">" OG0006439.fa
+> A number will be printed on the terminal
+> ```
+
+> 3. Pick one large orthogroup (e.g. `OG0000000`). How many genes does it have? 
+> 
+> ***Answer:*** OG0000000 has 3158 genes.
+>
+> ```
+> cd Orthogroup_Sequences/
+> grep -c ">" OG0000000.fa
+> ```
+
+> 4. Open `Orthologues/`. How is it organized? What would you open to find the mouse ortholog of a human gene?
+>
+> ***Answer:*** The `Orthologues/` directory is organized by species, with a separate subfolders for each of the 15 species. Within each folder, there are `.tsv` fules containing  pairwaise orthoglogue comparisons aginst the other species. To find the mouse ortholog of a human gene, you would navigate to the `homSap_protein_v_musMus_protein` folder and open the `homSap_protein_v_musMus_protein.tsv` file. From there you would be able to find orthologs of the mouse gene of the human gene
+>
+
+> 5. Look at the gene names inside any file. Can you tell which gene `homSap_00123` is? What file do you need to translate it back to a gene name?
+>
+> ***Answer:*** [Using VS code]In the `Orthologues` folder, search for the the file titled `homSap_protein.tsv` and ctrl+F to specifically look for `homSap_00123`. In the same row, there will be an indicated Orthogroup (in this case it will be OG0011529). With this orthogroup, go to the homSAP_headers_index.txt file and Ctrl+F to find the gene name (in this case it will be gene=CLSTN1)
 
 
-Which one would you use to find the gene names of an orthogroup, and which one to find how many copies each species has?
-
-Pick one orthogroup from Orthogroups_SingleCopyOrthologues.txt: 
-How many sequences does its file in Single_Copy_Orthologue_Sequences/ have? 
-Why that number?
+***Open `Comparative_Genomics_Statistics/Statistics_Overall.tsv` and `Statistics_PerSpecies.tsv`***
+- The following questions and table will require the information from these files.
 
 
-Pick one large orthogroup (e.g. OG0000000):
-How many genes does it have?
-
-
-Open Orthologues/. 
-How is it organized? What would you open to find the mouse ortholog of a human gene?
-
-Look at the gene names inside any file. 
-Can you tell which gene homSap_00123 is? 
-
-What file do you need to translate it back to a gene name?
-
-
-
-
-Open Comparative_Genomics_Statistics/Statistics_Overall.tsv and Statistics_PerSpecies.tsv.
-
-
-Table: Species Report
-
-
+**Table 2: Species Report**
 | Species | Number of genes | Number (%) of genes in Orthogroups | Number of unassigned genes | Number of genes in species-specific orthogroups |
-| --- | --- | --- | --- |
-| `homSap` | | | | |
-| `musMus` | | | | |
-| `bosTau` | | | | |
-| `galGal` | | | | |
-| `taeGut` | | | | |
-| `anaPla` | | | | |
-| `anoCar` | | | | |
-| `allMis` | | | | |
-| `chrPic` | | | | |
-| `xenTro` | | | | |
-| `ranTro` | | | | |
-| `bufBuf` | | | | |
-| `danRer` | | | | |
-| `oryLat` | | | | |
-| `takRub` | | | | |
+| --- | --- | --- | --- | --- |
+| `allMis` | 20125 | 98.2 | 359 | 30 |
+| `anaPla` | 17592 | 98.9 | 192 | 22 |
+| `anoCar` | 20322 | 97.3 | 551 | 71 |
+| `bosTau` | 21460 | 96.5 | 746 | 43 |
+| `bufBuf` | 21317 | 98.0 | 429 | 39 |
+| `chrPic` | 24920 | 97.8 | 549 | 116 |
+| `danRer` | 28401 | 94.8 | 1470 | 205 |
+| `galGal` | 17790 | 95.8 | 749 | 53 |
+| `homSap` | 20055 | 97.3 | 547 | 49 |
+| `musMus` | 22148 | 97.5 | 557 | 105 |
+| `oryLat` | 23530 | 97.9 | 495 | 103 |
+| `ranTro` | 23247 | 96.5 | 820 | 120 |
+| `taeGut` | 16736 | 97.5 | 424 | 26 |
+| `takRub` | 21952 | 98.1 | 426 | 72 |
+| `xenTro` | 21631 | 98.0 | 429 | 96 |
 
 
-> - What % of all genes was assigned to orthogroups? Is any species far below the others? Why could that happen?
+> What % of all genes was assigned to orthogroups? Is any species far below the others? Why could that happen?
+>
+> - ***Answer:*** Most of the species had 96-98% of their genes assigned to orthogroups with the exception of the zebrafish having a lower percentage assigned at 94.8%. The larger difference here could be owed to the species' genes having been diverged more than in the other 14 species making the harder to draw an orthologous relationship between them.
 
-> - How many orthogroups contain **all** species? How many are **single-copy** in all species?
+> How many orthogroups contain **all** species? How many are **single-copy** in all species?
+>
+> - ***Answer:*** Orthogroups containing all 15 species: 9916 ; For Single-copy orthogroups there are 5056.
 
-> - Teleost fishes had an extra whole-genome duplication. How do you think this affects the number of single-copy orthogroups across our 15 species?
+> Teleost fishes had an extra whole-genome duplication. How do you think this affects the number of single-copy orthogroups across our 15 species?
+>
+> - ***Answer:*** It would limit the pool of true single-copy orthogroups since it doubles every gene across the genome.
 
-> - Compare the number of genes per species with the numbers from your Part III table (after keeping the longest CDS). Do they match? They must! If they don't, what went wrong?
+> Compare the number of genes per species with the numbers from your Part III table (after keeping the longest CDS). Do they match? They must! If they don't, what went wrong?
+>
+> - ***Answer:*** 
 
 
 ### 2. Count, edit and filter the orthogroup table
