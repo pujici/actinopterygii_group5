@@ -26,7 +26,7 @@ SELECTION_DIR="${ANALYSISDIR}/selection_analysis"
 GROUP="actinopterygii"
 
 # Tree with {Foreground} labels (same names as the alignment!)
-TREE="${SELECTION_DIR}/${GROUP}_foreground.nwk"
+TREE="${WORKDIR}/${GROUP}_tree.nwk"
 
 # Table with all the SINGLE COPY genes: OG | human header | gene name
 GENE_TABLE="${ANALYSISDIR}/new_og_gene_table.txt"
