@@ -39,7 +39,7 @@ do
     GENE=$(grep -w "^${OGVARIABLE}" ${PATH_GENE_TABLE}/${GENE_TABLE} | awk '{print $3}')
 
     # Get the p-value for each gene, from the BUSTED output
-    P=$(jq -r '."test results"."p-value"' ${SELECTIONDIR}/${OGVARIABLE}_${GENE}_busted.json)
+    P=$(jq -r '."test results"."p-value"' ${SELECTIONDIR}/${OGVARIABLE}_busted.json)
 
     printf "${OGVARIABLE}\t${GENE}\t${P}\n" >> ${SELECTIONDIR}/busted_all_genes_${GROUP}.tsv
 
