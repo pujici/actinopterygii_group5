@@ -30,7 +30,7 @@ GENE_TABLE="new_og_gene_table.txt"
 
 #1. Create the headers of for the final table
 
-echo -e "orthogroup\tgene\tbusted_p" > ${SELECTIONDIR}/busted_all_genes_${GROUP}.tsv
+ printf "orthogroup\tgene\tbusted_p" > ${SELECTIONDIR}/busted_all_genes_${GROUP}.tsv
 
 # Loop over each single copy orthogroup
 while read -r OGVARIABLE REST
@@ -41,7 +41,7 @@ do
     # Get the p-value for each gene, from the BUSTED output
     P=$(jq -r '."test results"."p-value"' ${SELECTIONDIR}/${OGVARIABLE}_${GENE}_busted.json)
 
-    echo -e "${OGVARIABLE}\t${GENE}\t${P}" >> ${SELECTIONDIR}/busted_all_genes_${GROUP}.tsv
+    printf "${OGVARIABLE}\t${GENE}\t${P}\n" >> ${SELECTIONDIR}/busted_all_genes_${GROUP}.tsv
 
 done < ${PATH_GENE_TABLE}/${GENE_TABLE}
 
