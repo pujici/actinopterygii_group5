@@ -26,7 +26,7 @@ SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
 GROUP="actinopterygii"
 
 # Tree with {Foreground} labels (same names as the alignment!)
-TREE="${WORKDIR}/${GROUP}_tree.nwk"
+TREE="${GROUP}_tree.nwk"
 
 # Table with all the SINGLE COPY genes: OG | human header | gene name
 GENE_TABLE="${ANALYSISDIR}/new_og_gene_table.txt"
@@ -35,8 +35,8 @@ GENE_TABLE="${ANALYSISDIR}/new_og_gene_table.txt"
 while read -r OG HEADER GENE
 do
 # Input 1: codon alignment, Output: results in JSON format
-    ALIGNMENT="${SELECTIONDIR}/${OG}_${GENE}_final_aln.fasta"
-    OUTPUT="${SELECTIONDIR}/${OG}_${GENE}_busted.json"
+    ALIGNMENT="${SELECTIONDIR}/${OG}_final_aln.fasta"
+    OUTPUT="${SELECTIONDIR}/${OG}_busted.json"
 
 # Run BUSTED, only the branches labeled {Foreground} are tested
     hyphy CPU=2 busted \
