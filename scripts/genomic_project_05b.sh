@@ -21,6 +21,7 @@
 WORKDIR="testing_genomics_project"
 ANALYSISDIR="${WORKDIR}/analysis"
 SELECTIONDIR="${ANALYSISDIR}/selection_analysis"
+SPLITDIR="${SELECTIONDIR}/split"
 
 # Same group used in selection_analysis.sh
 GROUP="actinopterygii"
@@ -29,13 +30,13 @@ GROUP="actinopterygii"
 TREE="${GROUP}_tree.nwk"
 
 # Table with all the SINGLE COPY genes: OG | human header | gene name
-GENE_TABLE="${ANALYSISDIR}/new_og_gene_table.txt"
+GENE_TABLE="${SPLITDIR}/YOUR_NAME_IN_LOWERCASE/xa*_list"
 
 # Loop over each single copy orthogroup
-while read -r OG HEADER GENE
+while read -r OG
 do
 # Input 1: codon alignment, Output: results in JSON format
-    ALIGNMENT="${SELECTIONDIR}/${OG}_final_aln.fasta"
+    ALIGNMENT="${SPLITDIR}/YOUR_NAME_IN_LOWERCASE/${OG}_final_aln.fasta"
     OUTPUT="${SELECTIONDIR}/${OG}_busted.json"
 
 # Run BUSTED, only the branches labeled {Foreground} are tested
