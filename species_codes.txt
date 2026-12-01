@@ -1,0 +1,15 @@
+Homo_sapiens homSap
+Mus_musculus musMus
+Bos_taurus bosTau
+Gallus_gallus galGal
+Taeniopygia_guttata taeGut
+Anas_platyrhynchos anaPla
+Anolis_carolinensis anoCar
+Alligator_mississippiensis allMis
+Chrysemys_picta chrPic
+Xenopus_tropicalis xenTro
+Rana_temporaria ranTem
+Bufo_bufo bufBuf
+Danio_rerio danRer
+Oryzias_latipes oryLat
+Takifugu_rubripes takRub
