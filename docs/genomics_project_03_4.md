@@ -343,11 +343,15 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 > - ***Answer:*** 
 
 
-### 2. Count, edit and filter the orthogroup table
+### 2. Count, edit and filter the orthogroup table 
 
-!!! NOTE!!! NEW SCRIPT MADE FOR THIS PART!!! Calling it _04.sh
+**NOTE:** This section has a new script file now named `genomic_project_04.sh`
 
-Look at the column names in :`Orthogroups.GeneCount.tsv` using `head -n 1`
+The objective here is to identify the orthogroups that are lost or have a single copy in select actinopterygii species (Danio rerio, Oryzias lapites, and Takifugu rubripes)
+
+
+
+Look at the column names in: `Orthogroups.GeneCount.tsv` using `head -n 1`
 
 - Replace the original species name in resut files with our species codes from before
 
