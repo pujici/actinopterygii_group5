@@ -341,7 +341,7 @@ Explore the OrthoFinder results
 
 > Compare the number of genes per species with the numbers from your Part III table (after keeping the longest CDS). Do they match? They must! If they don't, what went wrong?
 >
-> - ***Answer:*** 
+> - ***Answer:*** Yes, the numbers match for all 15 species. The number of genes reported by Orthofinder is the same as the number of the longest CDS sequences from Part III.
 
 # Genomics Project: Part IV
 
@@ -401,13 +401,16 @@ sed -i "1s/${PROT_SUFFIX}//g" ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv
 ><u>Casey:</u> I would make a loop that goes through each row and looks for only cells with 15 total orthologs; it would be told to ignore any cells/rows with a number other than 15 total
 > - Then, filter for cells/rows that are made up of only the number 1; ensuring that each total column is 15 because there are 15 species with only 1 ortholog each.
 >
-><u>Ivona:</u> 
+><u>Ivona:</u> I would go through each row and check that all 15 species would have a value of 1. Any rows containing a value other than 1 would be excluded, leaving only othrogroups with exactly one copy present in every species. To filter the data to only get rows with orthogroups present in all species expect my group of interest, I would go through each row and check that the three species of interest (*Danio rerio*, *Oryzias lapites*, and *Takifugu rubripes*) all have a value of 0, while the remaning 12 species have a value of at least 1. This would leave only orthogroups that are absent in all three fish species but present in every other.
 
 
 #### Step 3a. Filtering the `COPY_Orthogroups.GeneCount.tsv` file to identify orthogroups that are lost in actinopterygii
 
+The awk command checks each row of the file and counts the number of columns that have a value of 0 (indicating that the orthogroup is lost in that species). If the count is equal to 3 (indicating that the orthogroup is lost in all three fish species), it prints the row to a new file called `putative_OG_lost_in_actinopterygii.tsv`.
+
 ```
-Variable assignment for the species codes of Danio rerio, Oryzias latipes, and Takifugu rubripes.SP1="danRer"
+Variable assignment for the species codes of Danio rerio, Oryzias latipes, and Takifugu rubripes.
+SP1="danRer"
 SP2="oryLat"
 SP3="takRub"
 
@@ -421,15 +424,31 @@ awk -F'\t' -v s1="${SP1}" -v s2="${SP2}" -v s3="${SP3}" '
     ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv > ${ANALYSISDIR}/putative_OG_lost_in_actinopterygii.tsv
 
 ```
+<u>Some notes with the above command:</u>
+<br>`-v s1/2/3="${SP1/2/3}"` tells awk to create variables `s1`, `s2`, and `s3` with the values of the species codes for *Danio rerio*, *Oryzias latipes*, and *Takifugu rubripes*.
+
+The `NR==1` block is executed for the first row of the file (the header row) and finds the column numbers for the three species codes. The `LOST` variable counts the number of columns with a value of 0 (indicating that the orthogroup is lost in that species). The final condition checks if `LOST` is equal to 3 and if the values in the columns for the three species codes are all 0, indicating that the orthogroup is lost in all three fish species. If this condition is met, the row is printed to the output file.
 
 #### Step 3b. Filtering the `COPY_Orthogroups.GeneCount.tsv` file to identify orthogroups that has a single copy in actinopterygii
 
+The second awk command filters the `COPY_GeneCount_codes.tsv` file to identify orthogroups that have a single copy in all 15 species and saves the results to `putative_OG_single_copy_in_actinopterygii.tsv`.
 
 ```
 awk -F'\t' 'NR==1 {print; next}
             {SINGLE=0; for (COLUMN=2; COLUMN<NF; COLUMN++) if ($COLUMN==1) SINGLE++}
             SINGLE==15' ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv > ${ANALYSISDIR}/putative_OG_single_copy_in_actinopterygii.tsv
 ```
+<u>Some notes with the above command:</u>
+<br>The `NR==1` block is executed for the first row of the file (the header row) and prints it to the output file. The `SINGLE` variable counts the number of columns with a value of 1 (indicating that the orthogroup has a single copy in that species). The final condition checks if `SINGLE` is equal to 15, indicating that the orthogroup has a single copy in all 15 species. If this condition is met, the row is printed to the output file.
+
+---
+#### Extra notes
+`NR` is a built-in variable in `awk` that represents the row number.
+`NF` is a built-in variable in `awk` that represents the number of columns in a row
+`1$` is the value inside column 1
+`$NF` is the value in the last column of the row
+`-v` tells awk that you are going to give a variable
+
 ### Final Notes
 ```text
 - Keep the original input files unchanged.
