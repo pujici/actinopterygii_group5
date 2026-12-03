@@ -1,4 +1,4 @@
-### Genome Project: Part III
+# Genome Project: Part III
 
 #### Authors: Sophie Goubert, Ashleen Akkal, Ivona Pujic, Noah Christe, Cassandra Raul
 
@@ -11,26 +11,26 @@
 
 #### Purpose: To prepare CDS and protein sequences from 15 vertebrate species for orthology analysis using OrthoFinder.
 
-### Project Week 3 Deliverables
+## Project Week 3 Deliverables
 
-```text
 - Markdown report per activity
-- Script in .sh extension, at least one per activity
+- Script in `.sh` extension, at least one per activity
 - GitHub repository updates
 - Sequence preparation and statistics
 - OrthoFinder script submitted for instructor review
-```
-```text
-Process:
-1. Understand Orthofinder: OrthoFinder compares protein sequences from different species to identify orthologous genes and study evolutionary relationships.
-2. Inspect the CDS files: Inspect the original CDS FASTA files to identify multiple isoforms, long headers, pseudogenes, partial CDS, and mismatched CDS and protein identifiers
-3. Define the Species Codes: assign a short code to each species so the sequence headers are consistent.
-```
+
+
+#### <u>Process:</u>
+1. <u>Understand Orthofinder:</u> OrthoFinder compares protein sequences from different species to identify orthologous genes and study evolutionary relationships.
+2. <u>Inspect the CDS files:</u> Inspect the original CDS FASTA files to identify multiple isoforms, long headers, pseudogenes, partial CDS, and mismatched CDS and protein identifiers
+3. <u>Define the Species Codes:</u> assign a short code to each species so the sequence headers are consistent.
+
 
 
 ### Step 1: Define the Species Codes
 
-Goal: assign a short code to each species so the sequence headers are consistent.
+#### Goal
+Assign a short code to each species so the sequence headers are consistent.
 
 ```text
 
@@ -199,8 +199,8 @@ echo "  Sequence counts per step:       $COUNTS"
 
 - Organize the final protein FASTA files so each species has its own file. 
 - Check that the sequence headers and identifiers are consistent.
-- Create a separate script named `03_orthofinder.sh`. Submit the script for instructor review before running OrthoFinder.
-- orthofinder script runs a program with three flags: -f FOLDER, -t THREADS, and -a THREADS. 
+- Create a separate script named `genomic_project_03_orthofinder.sh`. Submit the script for instructor review before running OrthoFinder.
+- orthofinder script runs a program with three flags: `-f FOLDER`, `-t THREADS`, and `-a THREADS`. 
 - Results are found in orthofinder folder
 
 ```text
@@ -239,7 +239,7 @@ echo "OrthoFinder finished. Results are in $ORTHODIR/OrthoFinder"
 
 Explore the OrthoFinder results
 
-We gave OrthoFinder 15 protein files. How many files did it give us back?
+*We gave OrthoFinder 15 protein files. How many files did it give us back?*
 
 **Table 1**
 | Directory / file | What is inside? (your own words) | Number of files | Will we use it? For which step? |
@@ -262,48 +262,48 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 
 
 
->❓ **Question**: Answer these by looking at the files (write the command you used for each one):
-> 1. What is the difference between `Orthogroups.tsv` and `Orthogroups.GeneCount.tsv`? Which one would you use to find the **gene names** of an orthogroup, and which one to find **how many copies** each species has?
+❓<u>Answer the following questions by looking at the files (write the command you used for each one)</u>❓
+> **Question 1.** What is the difference between `Orthogroups.tsv` and `Orthogroups.GeneCount.tsv`? Which one would you use to find the **gene names** of an orthogroup, and which one to find **how many copies** each species has?
 > 
 > ***Answer:*** `Orthogroups.tsv` lists the ID of each protein listed for each ortholog and `Orthogroups.GeneCount.tsv` is a table that counts how many copies of each ortholog are found per species. `Orthogroups.GeneCount.tsv` would be used to find how many copies each species has.
 >
+> *Commands used*
 > ``` 
->*Commands used*
 > cd [*folder where you downloaded Orthofinder results*]
 > cat Orthogroups.tsv
 > ```
 
-> 2. Pick one orthogroup from `Orthogroups_SingleCopyOrthologues.txt`. How many sequences does its file in `Single_Copy_Orthologue_Sequences/` have? Why that number?
+> **Question 2.** Pick one orthogroup from `Orthogroups_SingleCopyOrthologues.txt`. How many sequences does its file in `Single_Copy_Orthologue_Sequences/` have? Why that number?
 >
 > ***Answer:*** Choosing the OG0006439, we identify that there are 15 sequences in this fasta. We get 15 because there is one sequence per species.
 >
+> *Commands used*
 > ```
 > cd Single_Copy_Orthologue_Sequences
 > grep -c ">" OG0006439.fa
 > A number will be printed on the terminal
 > ```
 
-> 3. Pick one large orthogroup (e.g. `OG0000000`). How many genes does it have? 
+> **Question 3.** Pick one large orthogroup (e.g. `OG0000000`). How many genes does it have? 
 > 
 > ***Answer:*** OG0000000 has 3158 genes.
->
+> 
+> *Commands used*
 > ```
 > cd Orthogroup_Sequences/
 > grep -c ">" OG0000000.fa
 > ```
 
-> 4. Open `Orthologues/`. How is it organized? What would you open to find the mouse ortholog of a human gene?
+> **Question 4.** Open `Orthologues/`. How is it organized? What would you open to find the mouse ortholog of a human gene?
 >
 > ***Answer:*** The `Orthologues/` directory is organized by species, with a separate subfolders for each of the 15 species. Within each folder, there are `.tsv` fules containing  pairwaise orthoglogue comparisons aginst the other species. To find the mouse ortholog of a human gene, you would navigate to the `homSap_protein_v_musMus_protein` folder and open the `homSap_protein_v_musMus_protein.tsv` file. From there you would be able to find orthologs of the mouse gene of the human gene
 >
 
-> 5. Look at the gene names inside any file. Can you tell which gene `homSap_00123` is? What file do you need to translate it back to a gene name?
+> **Question 5.** Look at the gene names inside any file. Can you tell which gene `homSap_00123` is? What file do you need to translate it back to a gene name?
 >
-> ***Answer:*** [Using VS code]In the `Orthologues` folder, search for the the file titled `homSap_protein.tsv` and ctrl+F to specifically look for `homSap_00123`. In the same row, there will be an indicated Orthogroup (in this case it will be OG0011529). With this orthogroup, go to the homSAP_headers_index.txt file and Ctrl+F to find the gene name (in this case it will be gene=CLSTN1)
+> ***Answer:*** [Using VS code] In the `Orthologues` folder, search for the the file titled `homSap_protein.tsv` and ctrl+F to specifically look for `homSap_00123`. In the same row, there will be an indicated Orthogroup (in this case it will be OG0011529). With this orthogroup, go to the homSAP_headers_index.txt file and Ctrl+F to find the gene name (in this case it will be gene=CLSTN1)
 
-
-***Open `Comparative_Genomics_Statistics/Statistics_Overall.tsv` and `Statistics_PerSpecies.tsv`***
-- The following questions and table will require the information from these files.
+<u>The following questions and table will require the information from these files:</u> <br>***Open `Comparative_Genomics_Statistics/Statistics_Overall.tsv` and `Statistics_PerSpecies.tsv`***
 
 
 **Table 2: Species Report**
@@ -326,6 +326,7 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 | `xenTro` | 21631 | 98.0 | 429 | 96 |
 
 
+❓<u>Answer the following questions using the information in the table 2</u>❓
 > What % of all genes was assigned to orthogroups? Is any species far below the others? Why could that happen?
 >
 > - ***Answer:*** Most of the species had 96-98% of their genes assigned to orthogroups with the exception of the zebrafish having a lower percentage assigned at 94.8%. The larger difference here could be owed to the species' genes having been diverged more than in the other 14 species making the harder to draw an orthologous relationship between them.
@@ -347,7 +348,7 @@ We gave OrthoFinder 15 protein files. How many files did it give us back?
 
 **NOTE:** This section has a new script file now named `genomic_project_04.sh`
 
-The objective here is to identify the orthogroups that are lost or have a single copy in select actinopterygii species (Danio rerio, Oryzias lapites, and Takifugu rubripes)
+The objective here is to identify the orthogroups that are lost or have a single copy in select actinopterygii species (*Danio rerio*, *Oryzias lapites*, and *Takifugu rubripes*)
 
 
 
