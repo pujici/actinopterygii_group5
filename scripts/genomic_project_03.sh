@@ -2,17 +2,19 @@
 
 #genomic_project_03.sh 
 
-#Author: Fish Group  
+#Author: Actinopterygii Group
 
 #V1 October 24, 2026
-
-# Purpose:     Prepare the CDS files of 15 vertebrate species for OrthoFinder.
-#              For each species it:
-#                1. removes pseudogenes and partial CDS
-#                2. keeps the longest isoform per gene
-#                3. renames headers to short codes and saves a table linking new names to original headers
-#                4. translates the clean CDS into proteins
-
+# ----------------------------------------------------------------------
+# Purpose: To prepare our data, we need the longest isoform, i.e. one sequence per gene, with short and identical headers in the CDS and protein files
+# Clean and rename our sequences headers using `seqkit` and `awk` commands, and then get stats for each file using `seqkit`, and create a document where we can keep track of the origianl header names
+# ----------------------------------------------------------------------
+# Description [steps at a glance]:
+# 1. Remove pseudogenes and partial CDS
+# 2. Keep longest isoform
+# 3. Rename sequence headers
+# 4. Translate filtered CDS nucleotide sequences to protein sequences
+# ----------------------------------------------------------------------
 ##Variables for  Working Directory 
 
 WORKDIR="testing_genomics_project"
@@ -34,6 +36,7 @@ mkdir -p "${INPUTDIR}" "${OUTPUTDIR}" "${ANALYSISDIR}" "${ORTHODIR}"
 
 # Create folders and the species codes file
 if [ ! -s "$CODEFILE" ]
+# `[ ! -s "$CODEFILE" ]` is true when the file is missing or has size 0. The `!` means NOT while `-s` means size greater than 0. So this is saying if the file does not exist or is empty, then create it.
 then
 cat > "$CODEFILE" << 'EOF'
 Homo_sapiens homSap
@@ -53,10 +56,10 @@ Oryzias_latipes oryLat
 Takifugu_rubripes takRub
 EOF
 fi
-
-# If species_codes.txt does not exist (or is empty), create it.
-# [ ! -s FILE ] is true when the file is missing or has size 0.
-# cat > FILE << 'EOF' writes everything between the two EOF lines into the file.
+# `cat` means to read and output the text while `>` means to redirect it into a file. The `<< 'EOF` means to read multiple lines of input until it encounters the specified `EOF` marker.
+# If species_code.txt does not exist or is empty, create it.
+# `[ ! -s "$CODEFILE" ]` is true when the file is missing or has size 0
+# ` cat > "$CODEFILE" << 'EOF'`writes everything between the two EOF lines into the file
 
 printf "species\tcode\toriginal\tcomplete\tlongest\tfinal_protein\n" > "$COUNTS"
 # printf writes the header row of the counts table. 
@@ -73,13 +76,14 @@ do
  echo "=== Processing $NAME ($CODE) ==="
 # Prints progress so you know which species is running.
 
-
-#Remove pseudogenes and partial CDS 
+# ----------------------------------------------------------------------
+# Step 1: Remove pseudogenes and partial CDS 
 
 seqkit grep -n -r -p "protein_id=" ${INPUTDIR}/${NAME}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > "$ANALYSISDIR/${CODE}_complete.fna"
 # This command should remove pseudogenes and partial CDS by filtering with grep for the full header.
 
-# Keep the longest CDS per gene
+# ----------------------------------------------------------------------
+# Step 2: Keep the longest CDS per gene
 
 seqkit fx2tab -n -l "$ANALYSISDIR/${CODE}_complete.fna" \
     | awk -F $'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
@@ -93,8 +97,8 @@ seqkit grep -f "$ANALYSISDIR/${CODE}_longest_ids.txt" \
     > "$ANALYSISDIR/${CODE}_longest.fna"
 # This command should keep the longest CDS per gene on the FASTA table, and puts out only one sequence per gene.
 
-
-# Rename headers and save a lookup table 
+# ----------------------------------------------------------------------
+# Step 3: Rename headers and save a lookup table
 
 seqkit fx2tab -n "$ANALYSISDIR/${CODE}_longest.fna" \
     > "$ANALYSISDIR/${CODE}_original_headers.tmp"
@@ -116,8 +120,8 @@ paste "$ANALYSISDIR/${CODE}_new_ids.tmp" "$ANALYSISDIR/${CODE}_original_headers.
 rm "$ANALYSISDIR/${CODE}_new_ids.tmp" "$ANALYSISDIR/${CODE}_original_headers.tmp"
 # Removes the temperary files.
 
-
-# Translate the clean CDS into proteins
+# ----------------------------------------------------------------------
+# Step 4: Translate the clean CDS into proteins
 
 seqkit translate --trim "$ANALYSISDIR/${CODE}_renamed_cds.fna" \
     > "$ORTHODIR/${CODE}_protein.faa"
