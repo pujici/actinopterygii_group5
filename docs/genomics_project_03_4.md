@@ -1,4 +1,4 @@
-# Genome Project: Part III
+# Genomics Project: Part III
 
 #### Authors: Sophie Goubert, Ashleen Akkal, Ivona Pujic, Noah Christe, Cassandra Raul
 
@@ -70,7 +70,7 @@ do
  echo "=== Processing $NAME ($CODE) ==="
 
 ```
-
+#### Table 1. Species Name and designated code name
 | Species | Code |
 |---|---|
 | *Homo sapiens* | homSap |
@@ -176,7 +176,7 @@ echo "  Final proteins for OrthoFinder: $ORTHODIR"
 echo "  Header lookup tables:           $ANALYSISDIR/*_headers_index.txt"
 echo "  Sequence counts per step:       $COUNTS"
 ```
-
+#### Table 2. Statistics of sequences at each stage during filtering
 | Species Name | Species Code | Complete | Longest | Final_Protein |
 |---|---|---|---|---|
 | Homo sapiens | homSap | 144634 | 20055 | 20055 |
@@ -241,7 +241,7 @@ Explore the OrthoFinder results
 
 *We gave OrthoFinder 15 protein files. How many files did it give us back?*
 
-**Table 1**
+#### Table 3. Summary of Orthofinder results (Includes directories and files)
 | Directory / file | What is inside? (your own words) | Number of files | Will we use it? For which step? |
 | --- | --- | --- | --- |
 | `Orthogroups/Orthogroups.tsv` | A List of ID of each protein with the Code name and number of the protein for each Ortholog Gene | 1 | No |
@@ -306,7 +306,7 @@ Explore the OrthoFinder results
 <u>The following questions and table will require the information from these files:</u> <br>***Open `Comparative_Genomics_Statistics/Statistics_Overall.tsv` and `Statistics_PerSpecies.tsv`***
 
 
-**Table 2: Species Report**
+#### Table 4. Species Report
 | Species | Number of genes | Number (%) of genes in Orthogroups | Number of unassigned genes | Number of genes in species-specific orthogroups |
 | --- | --- | --- | --- | --- |
 | `allMis` | 20125 | 98.2 | 359 | 30 |
@@ -343,10 +343,11 @@ Explore the OrthoFinder results
 >
 > - ***Answer:*** 
 
-
-### 2. Count, edit and filter the orthogroup table 
+# Genomics Project: Part IV
 
 **NOTE:** This section has a new script file now named `genomic_project_04.sh`
+
+### 1. Count, edit and filter the orthogroup table 
 
 The objective here is to identify the orthogroups that are lost or have a single copy in select actinopterygii species (*Danio rerio*, *Oryzias lapites*, and *Takifugu rubripes*)
 
@@ -354,13 +355,32 @@ The objective here is to identify the orthogroups that are lost or have a single
 
 Look at the column names in: `Orthogroups.GeneCount.tsv` using `head -n 1`
 
-- Replace the original species name in resut files with our species codes from before
+<u>Output:</u>
+```
+Orthogroup      allMis_protein  anaPla_protein  anoCar_protein  bosTau_protein  bufBuf_protein  chrPic_protein      danRer_protein  galGal_protein  homSap_protein  musMus_protein  oryLat_protein  ranTem_protein      taeGut_protein  takRub_protein  xenTro_protein  Total
+```
 
-- Use a loop: chane header names; can use the "sed" command for substitution
+Based on the output generated above using `head -n 1`, we want to replace the original species name in the result files with our species code indicated in **table 1**. To do this, we will apply the `sed` command for substitution (will be shown later)
 
+---
+### Step 1. Copy the `Othrogroups.GeneCount.tsv` file
+The Orthofinder results are saved outside of the shared repository, therefore the first step was to copy the `Othrogroups.GeneCount.tsv` file to our designated analysis directory located within the shared respository. In the process this newly copied file was renamed to `COPY_Orthogroups.GeneCount.tsv`.
 
+```
+ cp ~/btec_640/genomic_results/Orthogroups.GeneCount.tsv ~/btec_640/genomics_project/actinopterygii_group5/testing_genomics_project/analysis/COPY_Orthogroups.GeneCount.tsv
+ ```
 
-#### 3. Filter the table
+### Step 2. Change the column names in the `COPY_Orthogroups.GeneCount.tsv` to the designated species code using `sed`
+The command `sed` replaces the species name in the first line of the `COPY_Orthogroups.GeneCount.tsv`.
+
+```
+PROT_SUFFIX="_protein"
+
+sed -i "1s/${PROT_SUFFIX}//g" ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv
+```
+`s/${PROT_SUFFIX}` is a substitution command in sed that replaces the first occurrence of the pattern `${PROT_SUFFIX}` with nothing (designated as `//`) for every occurence as indicated with `g` (which means globally) in the first line of the file. The `-i` option tells sed to edit the file in place. The `1` before the `s` command specifies that the substitution should only be applied to the first line of the file.
+
+### 3. Filtering the `COPY_Orthogroups.GeneCount.tsv` 
 
 | Filter | Rule | Biological question | Next step |
 | --- | --- | --- | --- |
@@ -377,14 +397,40 @@ Look at the column names in: `Orthogroups.GeneCount.tsv` using `head -n 1`
 
 >Write down your name and the workflow in the markdown document (each member should do this).
 
-> Once everyone wrote their strategies, notify me before moving to the next step.
+#### Group Member Inputs
+><u>Casey:</u> I would make a loop that goes through each row and looks for only cells with 15 total orthologs; it would be told to ignore any cells/rows with a number other than 15 total
+> - Then, filter for cells/rows that are made up of only the number 1; ensuring that each total column is 15 because there are 15 species with only 1 ortholog each.
+>
+><u>Ivona:</u> 
 
-Casey: I would make a loop that goes through each row and looks for only cells with 15 total orthologs; it would be told to ignore any cells/rows with a number other than 15 total
-    Then, filter for cells/rows that are made up of only the number 1; ensuring that each total column is 15 because there are 15 species with only 1 ortholog each.
+
+#### Step 3a. Filtering the `COPY_Orthogroups.GeneCount.tsv` file to identify orthogroups that are lost in actinopterygii
+
+```
+Variable assignment for the species codes of Danio rerio, Oryzias latipes, and Takifugu rubripes.SP1="danRer"
+SP2="oryLat"
+SP3="takRub"
+
+Lost genes
+
+awk -F'\t' -v s1="${SP1}" -v s2="${SP2}" -v s3="${SP3}" '
+    NR==1 {for (COLUMN=2; COLUMN<NF; COLUMN++) {if ($COLUMN==s1) c1=COLUMN; if ($COLUMN==s2) c2=COLUMN; if ($COLUMN==s3) c3=COLUMN}
+           print; next}
+    {LOST=0; for (COLUMN=2; COLUMN<NF; COLUMN++) if ($COLUMN==0) LOST++}
+    LOST==3 && $c1==0 && $c2==0 && $c3==0' \
+    ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv > ${ANALYSISDIR}/putative_OG_lost_in_actinopterygii.tsv
+
+```
+
+#### Step 3b. Filtering the `COPY_Orthogroups.GeneCount.tsv` file to identify orthogroups that has a single copy in actinopterygii
 
 
+```
+awk -F'\t' 'NR==1 {print; next}
+            {SINGLE=0; for (COLUMN=2; COLUMN<NF; COLUMN++) if ($COLUMN==1) SINGLE++}
+            SINGLE==15' ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv > ${ANALYSISDIR}/putative_OG_single_copy_in_actinopterygii.tsv
+```
 ### Final Notes
-
 ```text
 - Keep the original input files unchanged.
 - Save processed files and results in the appropriate directories.
