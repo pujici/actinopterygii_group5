@@ -346,6 +346,7 @@ Explore the OrthoFinder results
 # Genomics Project: Part IV
 
 **NOTE:** This section has a new script file now named `genomic_project_04.sh`
+#### How to Run: To run this script, save it as genomics_project_04.sh and execute it in your terminal using Bash.
 
 ### 1. Count, edit and filter the orthogroup table 
 
