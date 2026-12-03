@@ -22,18 +22,17 @@ CODE_FILE="species_codes.txt"
 PROT_SUFFIX="_protein"
 # ------------------------------------------------------------------
 # 1. Copy the Orthogroups.GeneCount.tsv file to the analysis directory
-cp ~/btec_640/genomic_results/Orthogroups.GeneCount.tsv ~/btec_640/genomics_project/testing_genomics_project/analysis/orthogroups/
+ cp ~/btec_640/genomic_results/Orthogroups.GeneCount.tsv ~/btec_640/genomics_project/actinopterygii_group5/testing_genomics_project/analysis/COPY_Orthogroups.GeneCount.tsv
 # `cp` means to copy a file from one location to another indicating the path in which the original file is located and listing out its destination path.
 # The `~` symbol is a shortcut to the home directory of the user.
 
 # 2. Change the column names in the Orthogroups.GeneCount.tsv file to species codes using a while loop and sed command.
 
-# The while loop reads each line of the SPECIES_CODES file, which contains species names and their corresponding codes. For each line, it extracts the species name and code, and then uses the sed command to replace the species name in the first line of the Orthogroups.GeneCount.tsv file with the corresponding code. The modified file is saved as COPY_Orthogroups.GeneCount
+# *****The while loop reads each line of the SPECIES_CODES file, which contains species names and their corresponding codes. For each line, it extracts the species name and code, and then uses the sed command to replace the species name in the first line of the Orthogroups.GeneCount.tsv file with the corresponding code. The modified file is saved as COPY_Orthogroups.GeneCount
+#### **** please alter the description in this script; a loop is not necessary cause you are editing a single table
 
-while read -r NAME CODE
-do
-   sed -i "1s/${NAME}${PROT_SUFFIX}/${CODE}/" ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv 
-done < ${SPECIES_CODES}
+   sed -i "1s/${PROT_SUFFIX}//g" ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv 
+
 # `s/${NAME}${PROT_SUFFIX}/${CODE}/` is a substitution command in sed that replaces the first occurrence of the pattern `${NAME}${PROT_SUFFIX}` with `${CODE}` in the first line of the file. The `-i` option tells sed to edit the file in place.
 # The `1` before the `s` command specifies that the substitution should only be applied to the first line of the file.
 
@@ -58,10 +57,10 @@ awk -F'\t' -v s1="${SP1}" -v s2="${SP2}" -v s3="${SP3}" '
 # The `NR==1` block is executed for the first row of the file (the header row) and finds the column numbers for the three species codes. The `LOST` variable counts the number of columns with a value of 0 (indicating that the orthogroup is lost in that species). The final condition checks if `LOST` is equal to 3 and if the values in the columns for the three species codes are all 0, indicating that the orthogroup is lost in all three fish species. If this condition is met, the row is printed to the output file.
 
 #Single Copy
-# The second awk command filters the `GeneCount_codes.tsv` file to identify orthogroups that have a single copy in all 15 species and saves the results to `putative_OG_single_copy_in_actinopterygii.tsv`.
+# The second awk command filters the `COPY_GeneCount_codes.tsv` file to identify orthogroups that have a single copy in all 15 species and saves the results to `putative_OG_single_copy_in_actinopterygii.tsv`.
 awk -F'\t' 'NR==1 {print; next}
             {SINGLE=0; for (COLUMN=2; COLUMN<NF; COLUMN++) if ($COLUMN==1) SINGLE++}
-            SINGLE==15' ${ANALYSISDIR}/GeneCount_codes.tsv > ${ANALYSISDIR}/putative_OG_single_copy_in_actinopterygii.tsv
+            SINGLE==15' ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv > ${ANALYSISDIR}/putative_OG_single_copy_in_actinopterygii.tsv
 # The `NR==1` block is executed for the first row of the file (the header row) and prints it to the output file. The `SINGLE` variable counts the number of columns with a value of 1 (indicating that the orthogroup has a single copy in that species). The final condition checks if `SINGLE` is equal to 15, indicating that the orthogroup has a single copy in all 15 species. If this condition is met, the row is printed to the output file.
 
 # ------------------------------------------------------------------
