@@ -11,7 +11,7 @@
 # The result:
         # Collects every p-value into one table (busted_all_genes_actinopterygii.tsv) with three columns: orthogroup, gene, p-value.
         # Filters for p < 0.05 (busted_selected_actinopterygii.tsv). These are the genes with evidence of episodic positive selection in the actinopterygii group, which is the main question of the project.
-        # Takes the top 20 by lowest p-value (busted_top20_actinopterygii.tsv). This is the table that goes in your markdown report, as she asked.
+        # Takes the top 20 by lowest p-value (busted_top20_actinopterygii.tsv). 
 
 
 
