@@ -26,7 +26,7 @@ All gene names should be identical for all species.
 Your selection analysis filtered out genes that did not appear in all 15 species, so per NCBI nomenclature, your resulting genes should all be conserved.
 
 
-## **Step: Identifying Branch Types **
+## **Step: Identifying Branch Types**
 
 After codon alignment, positive selction can be detected using BUSTED. This will help to identify where changes in proteins were favored. 
 
@@ -53,7 +53,7 @@ This information can be found in the phylogentic tree **actinopterygii_foregroun
 
 ```
 
-## **Step: Selection Analysis with HyPhy **
+## **Step: Selection Analysis with HyPhy**
 
 For selection analysis, you need:
     Inputs: Codon Alignments
@@ -73,7 +73,7 @@ The code for this loop will be:
 _Note: Only branches of your phylogentic tree labeled with the {foreground} label will be tested._ 
 
 
-## **Step: Creation of the Selection Table **
+## **Step: Creation of the Selection Table**
 
 .json files are not typically legible for humans, so we need to convert the infromation into a file format that umans can read and compare.
 
@@ -88,7 +88,7 @@ To create this table:
 
 The .json output files show:
 
-| Orthogroup | Gene | p-value |
+>| Orthogroup | Gene | p-value |
 >| --- | --- | --- |
 >| OG0011263 | Gene A | 0.06 |
 >| OG0002156 | Gene B | 0.04 |
