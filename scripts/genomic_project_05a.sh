@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#06_prepare_files.sh 
+#genomic_project_05a.sh
 
 #Author: Fish Group  
 
@@ -9,17 +9,10 @@
 # Purpose:
 #   Create an alignment of nucleotides for each Orthogroup
 #   Create a meaningful filename for each nucleotide alignment
-#   Make 
+#   Create a log file with all of the Orthogroup names to assign a PREFIX for each alignment
+#   Remove stop codons from the protein and nucleotide sequences before alignment
+#   Make alignments of the protein sequences with MAFFT and then use PAL2NAL to make codon alignments of the nucleotide sequences
 
-# workflow
-# 1. Copy and rename the nucleotide and protein filename with a gene ID (each orthogroup has a gene with sequence, single-copy should have one copy per species)
-# - For each species, read homsap_header_index.txt for column 1 and 3
-#       Pick human as reference (input data)
-#       Read .fa files from Single_Copy_orthogroups, if homosap is present, fill in Orthogroup column
-#       Match species code to species name in a table
-# 2. Remove stop codon from nucleotide and protein sequence using SeqKit
-# 3. Download PAL2NAL to create codon alignments from protein and nucleotide alignments
-# 4. Run MAFFT and PAL2NAL to make alignments for each orthogroup
 
 ##Variables for  Working Directory 
 
@@ -100,4 +93,3 @@ do
     seqkit replace -p '_[0-9]+$' -r '' ${SELECTIONDIR}/${PREFIX}_codon_aln.fasta > ${SELECTIONDIR}/${PREFIX}_final_aln.fasta
 
 done < ${SELECTIONDIR}/OG_prefix.txt
-
