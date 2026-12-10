@@ -11,7 +11,7 @@
 
 #### Purpose: To prepare CDS and protein sequences from 15 vertebrate species for orthology analysis using OrthoFinder.
 
-## Project Week 3 Deliverables
+## Project Week 3 Goals
 
 - Markdown report per activity
 - Script in `.sh` extension, at least one per activity
@@ -403,6 +403,8 @@ sed -i "1s/${PROT_SUFFIX}//g" ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv
 > - Then, filter for cells/rows that are made up of only the number 1; ensuring that each total column is 15 because there are 15 species with only 1 ortholog each.
 >
 ><u>Ivona:</u> I would go through each row and check that all 15 species would have a value of 1. Any rows containing a value other than 1 would be excluded, leaving only othrogroups with exactly one copy present in every species. To filter the data to only get rows with orthogroups present in all species expect my group of interest, I would go through each row and check that the three species of interest (*Danio rerio*, *Oryzias lapites*, and *Takifugu rubripes*) all have a value of 0, while the remaning 12 species have a value of at least 1. This would leave only orthogroups that are absent in all three fish species but present in every other.
+>
+><u>Ashleen:</u> To find single-copy orthologs present in all species, I would go through each row and check that all 15 species have exactly one gene present. Any rows with a 0 or more than 1 would be removed. For the second part, I would look for orthogroups where the three fish species (Danio rerio, Oryzias latipes, and Takifugu rubripes) have a value of 0, while the other 12 species each have at least one gene present. I would remove any rows that do not meet these conditions so that the final data only includes orthogroups missing from the three fish species but present in all the others.
 
 
 #### Step 3a. Filtering the `COPY_Orthogroups.GeneCount.tsv` file to identify orthogroups that are lost in actinopterygii
