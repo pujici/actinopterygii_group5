@@ -407,6 +407,8 @@ sed -i "1s/${PROT_SUFFIX}//g" ${ANALYSISDIR}/COPY_Orthogroups.GeneCount.tsv
 ><u>Ashleen:</u> To find single-copy orthologs present in all species, I would go through each row and check that all 15 species have exactly one gene present. Any rows with a 0 or more than 1 would be removed. For the second part, I would look for orthogroups where the three fish species (Danio rerio, Oryzias latipes, and Takifugu rubripes) have a value of 0, while the other 12 species each have at least one gene present. I would remove any rows that do not meet these conditions so that the final data only includes orthogroups missing from the three fish species but present in all the others.
 >
 ><u>Sophie:</u> a)I would use a loop to cycle through all 15 species and have it ignore any row that isn't 1 to leave only the single-copy orthologs. b) I would further filter this to ensure that the three fish species are the only ones with a value of 0 and the remaining groups have at least one, ignoring the ones that don't.
+>
+><u>Noah:</u> For positive selection enrichment: 1. Read GeneCount table for rows with total of 15 orthologs. 2. Filter the remaining results so each species only has 1 ortholog copy. For gene loss: 1. Filter for orthologs that have 0 values in all three fish species. 2. Remove any orthologs that have a 0 for any other species. 
 
 
 #### Step 3a. Filtering the `COPY_Orthogroups.GeneCount.tsv` file to identify orthogroups that are lost in actinopterygii
