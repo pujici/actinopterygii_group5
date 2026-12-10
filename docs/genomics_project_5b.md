@@ -149,7 +149,25 @@ _This .json file output may generate more than 20 genes under positive selection
 
 _Genes under positive selection will have a p-value of >0.05._
 
-This shows that the genes under positive selection within our actinopterygii group are:
+```
+ Our gene enrichment showed:
+ - 414 genes lost
+ - 797 genes under positive selection
+ ```
+
+### Enrichment Results
+
+```
+Gene loss - Compared to humans, fish have lost sensory receptors, for example:
+- Olfactory receptor activity
+- Sensory perception of smell
+
+Positive selection - Compared to humans, cells appear to be responding to DNA damage by stopping cell dividion snd mobilizing repair machinery, for example:
+- Mitotic DNA damage checkpoint signaling
+- DNA damage checkpoint signaling
+
+In summary, fish lost the ability to sense chemicals in their environment and gained ability to repair damage that may occur to their DNA (perhaps as a result of the loss of chemoreception)
+```
 
 
 
